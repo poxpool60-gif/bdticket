@@ -197,7 +197,7 @@ export default function Dashboard() {
         </h3>
         <p className="text-foreground/70 font-body mb-4">{error}</p>
         <Button
-          onClick={loadDashboardStats}
+          onClick={() => loadDashboardStats()}
           className="velvet-button text-primary-foreground font-body"
         >
           <RefreshCw className="h-4 w-4 mr-2" />
@@ -312,7 +312,7 @@ export default function Dashboard() {
           </div>
 
           <Button
-            onClick={loadDashboardStats}
+            onClick={() => loadDashboardStats()}
             variant="outline"
             size="sm"
             className="font-body hover:scale-105 transform transition-all duration-200"
