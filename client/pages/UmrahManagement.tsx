@@ -2219,18 +2219,32 @@ export default function UmrahManagement() {
                               <p className="font-semibold">
                                 {record.passengerName || record.passenger_name}
                               </p>
-                              <p className="text-xs text-muted-foreground">PNR: {record.pnr}</p>
                               <p className="text-xs text-muted-foreground">
-                                Passport: {record.passportNumber || record.passport_number}
+                                PNR: {record.pnr}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                Passport:{" "}
+                                {record.passportNumber ||
+                                  record.passport_number}
                               </p>
                             </div>
                             <div className="text-right text-xs text-muted-foreground">
-                              <p>{record.flightAirlineName || record.flight_airline_name}</p>
                               <p>
-                                {new Date(record.departureDate || record.departure_date).toLocaleDateString()} → {new Date(record.returnDate || record.return_date).toLocaleDateString()}
+                                {record.flightAirlineName ||
+                                  record.flight_airline_name}
+                              </p>
+                              <p>
+                                {new Date(
+                                  record.departureDate || record.departure_date,
+                                ).toLocaleDateString()}{" "}
+                                →{" "}
+                                {new Date(
+                                  record.returnDate || record.return_date,
+                                ).toLocaleDateString()}
                               </p>
                               <p className="text-foreground text-sm">
-                                {record.passengerMobile || record.passenger_mobile}
+                                {record.passengerMobile ||
+                                  record.passenger_mobile}
                               </p>
                             </div>
                           </div>
@@ -2259,7 +2273,9 @@ export default function UmrahManagement() {
                             <Button
                               size="sm"
                               variant="outline"
-                              onClick={() => handleDeleteWithTransport(record.id!)}
+                              onClick={() =>
+                                handleDeleteWithTransport(record.id!)
+                              }
                               title="Delete Record"
                               className="flex-1 text-red-600 hover:text-red-700"
                             >
@@ -2293,7 +2309,8 @@ export default function UmrahManagement() {
                               </TableCell>
                               <TableCell>{record.pnr}</TableCell>
                               <TableCell>
-                                {record.passportNumber || record.passport_number}
+                                {record.passportNumber ||
+                                  record.passport_number}
                               </TableCell>
                               <TableCell>
                                 {record.flightAirlineName ||
@@ -2396,30 +2413,74 @@ export default function UmrahManagement() {
                     {/* Mobile Cards */}
                     <div className="block md:hidden space-y-3">
                       {filteredWithoutTransportRecords.map((record) => {
-                        const remaining = (record.remainingAmount || record.remaining_amount || 0);
+                        const remaining =
+                          record.remainingAmount ||
+                          record.remaining_amount ||
+                          0;
                         const isPending = remaining > 0;
                         return (
-                          <div key={record.id} className="rounded-lg border bg-card p-4 shadow-sm">
+                          <div
+                            key={record.id}
+                            className="rounded-lg border bg-card p-4 shadow-sm"
+                          >
                             <div className="flex items-start justify-between gap-3">
                               <div>
                                 <p className="font-semibold">
-                                  {record.passengerName || record.passenger_name}
+                                  {record.passengerName ||
+                                    record.passenger_name}
                                 </p>
-                                <p className="text-xs text-muted-foreground">Passport: {record.passportNumber || record.passport_number}</p>
                                 <p className="text-xs text-muted-foreground">
-                                  {new Date(record.flightDepartureDate || record.flight_departure_date).toLocaleDateString()} ({getDayOfWeek(record.flightDepartureDate || record.flight_departure_date)})
+                                  Passport:{" "}
+                                  {record.passportNumber ||
+                                    record.passport_number}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                  {new Date(
+                                    record.flightDepartureDate ||
+                                      record.flight_departure_date,
+                                  ).toLocaleDateString()}{" "}
+                                  (
+                                  {getDayOfWeek(
+                                    record.flightDepartureDate ||
+                                      record.flight_departure_date,
+                                  )}
+                                  )
                                 </p>
                               </div>
                               <div className="text-right">
-                                <p className="text-sm font-semibold">{formatCurrency(record.totalAmount || record.total_amount || 0)}</p>
-                                <p className="text-xs text-muted-foreground">Paid: {formatCurrency(record.amountPaid || record.amount_paid || 0)}</p>
-                                <Badge variant={isPending ? "destructive" : "default"} className="mt-1">
+                                <p className="text-sm font-semibold">
+                                  {formatCurrency(
+                                    record.totalAmount ||
+                                      record.total_amount ||
+                                      0,
+                                  )}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                  Paid:{" "}
+                                  {formatCurrency(
+                                    record.amountPaid ||
+                                      record.amount_paid ||
+                                      0,
+                                  )}
+                                </p>
+                                <Badge
+                                  variant={
+                                    isPending ? "destructive" : "default"
+                                  }
+                                  className="mt-1"
+                                >
                                   {isPending ? "Pending" : "Paid"}
                                 </Badge>
                               </div>
                             </div>
                             <div className="mt-2 text-sm">
-                              <span className={isPending ? "text-orange-600 font-bold" : "text-green-600 font-bold"}>
+                              <span
+                                className={
+                                  isPending
+                                    ? "text-orange-600 font-bold"
+                                    : "text-green-600 font-bold"
+                                }
+                              >
                                 Remaining: {formatCurrency(remaining)}
                               </span>
                             </div>
@@ -2427,7 +2488,10 @@ export default function UmrahManagement() {
                               <Button
                                 size="sm"
                                 variant="outline"
-                                onClick={() => { setSelectedRecord(record); setIsViewDialogOpen(true); }}
+                                onClick={() => {
+                                  setSelectedRecord(record);
+                                  setIsViewDialogOpen(true);
+                                }}
                                 title="View Details"
                                 className="flex-1"
                               >
@@ -2436,7 +2500,9 @@ export default function UmrahManagement() {
                               <Button
                                 size="sm"
                                 variant="outline"
-                                onClick={() => handleEditWithoutTransport(record)}
+                                onClick={() =>
+                                  handleEditWithoutTransport(record)
+                                }
                                 title="Edit Record"
                                 className="flex-1"
                               >
@@ -2445,7 +2511,9 @@ export default function UmrahManagement() {
                               <Button
                                 size="sm"
                                 variant="outline"
-                                onClick={() => handleDeleteWithoutTransport(record.id!)}
+                                onClick={() =>
+                                  handleDeleteWithoutTransport(record.id!)
+                                }
                                 title="Delete Record"
                                 className="flex-1 text-red-600 hover:text-red-700"
                               >
@@ -2479,7 +2547,8 @@ export default function UmrahManagement() {
                                 {record.passengerName || record.passenger_name}
                               </TableCell>
                               <TableCell>
-                                {record.passportNumber || record.passport_number}
+                                {record.passportNumber ||
+                                  record.passport_number}
                               </TableCell>
                               <TableCell>
                                 {new Date(
@@ -2496,7 +2565,9 @@ export default function UmrahManagement() {
                               </TableCell>
                               <TableCell>
                                 {formatCurrency(
-                                  record.totalAmount || record.total_amount || 0,
+                                  record.totalAmount ||
+                                    record.total_amount ||
+                                    0,
                                 )}
                               </TableCell>
                               <TableCell>
