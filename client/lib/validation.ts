@@ -5,6 +5,7 @@ export interface ValidationResult {
   isValid: boolean;
   errors: string[];
   warnings: string[];
+  data?: Record<string, any>;
 }
 
 export interface FinancialCalculation {
@@ -48,7 +49,7 @@ export const validatePrice = (
     errors.push("মূল্য ০ এর চেয়ে বেশি হতে হবে / Price must be greater than 0");
   } else if (price < min) {
     errors.push(
-      `মূল্য কমপক্ষে ৳${min.toLocaleString()} হতে হবে / Price must be at least ৳${min.toLocaleString()}`,
+      `মূল্য কমপক্��ে ৳${min.toLocaleString()} হতে হবে / Price must be at least ৳${min.toLocaleString()}`,
     );
   } else if (price > max) {
     errors.push(
@@ -297,7 +298,7 @@ export const validatePassengerInfo = (
 
   if (!phone || !validateBangladeshiPhone(phone)) {
     errors.push(
-      "সঠিক বাংলাদেশি মোবাইল নম্বর দিন / Please provide valid Bangladeshi mobile number",
+      "সঠিক বাংলাদেশি মো��াইল নম্বর দিন / Please provide valid Bangladeshi mobile number",
     );
   }
 
@@ -433,7 +434,7 @@ export const validateSecurityPermissions = (
   };
 };
 
-// 🔄 Wrapper functions for compatibility
+// ��� Wrapper functions for compatibility
 export const validateForm = validateTicketBatch;
 export const validateBusinessRules = (
   formData: any,
