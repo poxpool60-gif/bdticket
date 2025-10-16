@@ -256,7 +256,7 @@ export default function Layout({ children }: LayoutProps) {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 p-6 overflow-auto bg-gradient-to-br from-transparent to-cream-50/30">
+        <main className="flex-1 p-4 md:p-6 overflow-auto bg-gradient-to-br from-transparent to-cream-50/30">
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 20 }}
