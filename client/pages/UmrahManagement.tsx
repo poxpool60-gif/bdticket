@@ -551,7 +551,7 @@ export default function UmrahManagement() {
 
       // Show success with ticket deduction info
       const deductionMessage = selectedGroupTicket
-        ? ` (১টি টিকেট কাটা হয়েছে ${selectedGroupTicket.group_name} থ��কে)`
+        ? ` (১টি টিকেট ���াটা হয়েছে ${selectedGroupTicket.group_name} থ��কে)`
         : "";
 
       toast({
@@ -2392,127 +2392,194 @@ export default function UmrahManagement() {
               </CardHeader>
               <CardContent>
                 {filteredWithoutTransportRecords.length > 0 ? (
-                  <div className="overflow-x-auto">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Passenger Name</TableHead>
-                          <TableHead>Passport</TableHead>
-                          <TableHead>Departure</TableHead>
-                          <TableHead>Total Amount</TableHead>
-                          <TableHead>Amount Paid</TableHead>
-                          <TableHead>Remaining</TableHead>
-                          <TableHead>Status</TableHead>
-                          <TableHead>Actions</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {filteredWithoutTransportRecords.map((record) => (
-                          <TableRow key={record.id}>
-                            <TableCell className="font-medium">
-                              {record.passengerName || record.passenger_name}
-                            </TableCell>
-                            <TableCell>
-                              {record.passportNumber || record.passport_number}
-                            </TableCell>
-                            <TableCell>
-                              {new Date(
-                                record.flightDepartureDate ||
-                                  record.flight_departure_date,
-                              ).toLocaleDateString()}
-                              <br />
-                              <span className="text-xs text-muted-foreground">
-                                {getDayOfWeek(
+                  <>
+                    {/* Mobile Cards */}
+                    <div className="block md:hidden space-y-3">
+                      {filteredWithoutTransportRecords.map((record) => {
+                        const remaining = (record.remainingAmount || record.remaining_amount || 0);
+                        const isPending = remaining > 0;
+                        return (
+                          <div key={record.id} className="rounded-lg border bg-card p-4 shadow-sm">
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <p className="font-semibold">
+                                  {record.passengerName || record.passenger_name}
+                                </p>
+                                <p className="text-xs text-muted-foreground">Passport: {record.passportNumber || record.passport_number}</p>
+                                <p className="text-xs text-muted-foreground">
+                                  {new Date(record.flightDepartureDate || record.flight_departure_date).toLocaleDateString()} ({getDayOfWeek(record.flightDepartureDate || record.flight_departure_date)})
+                                </p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-sm font-semibold">{formatCurrency(record.totalAmount || record.total_amount || 0)}</p>
+                                <p className="text-xs text-muted-foreground">Paid: {formatCurrency(record.amountPaid || record.amount_paid || 0)}</p>
+                                <Badge variant={isPending ? "destructive" : "default"} className="mt-1">
+                                  {isPending ? "Pending" : "Paid"}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="mt-2 text-sm">
+                              <span className={isPending ? "text-orange-600 font-bold" : "text-green-600 font-bold"}>
+                                Remaining: {formatCurrency(remaining)}
+                              </span>
+                            </div>
+                            <div className="mt-3 flex gap-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => { setSelectedRecord(record); setIsViewDialogOpen(true); }}
+                                title="View Details"
+                                className="flex-1"
+                              >
+                                <Eye className="h-3 w-3 mr-1" /> View
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => handleEditWithoutTransport(record)}
+                                title="Edit Record"
+                                className="flex-1"
+                              >
+                                <Edit className="h-3 w-3 mr-1" /> Edit
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => handleDeleteWithoutTransport(record.id!)}
+                                title="Delete Record"
+                                className="flex-1 text-red-600 hover:text-red-700"
+                              >
+                                <Trash2 className="h-3 w-3 mr-1" /> Delete
+                              </Button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Desktop Table */}
+                    <div className="hidden md:block overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Passenger Name</TableHead>
+                            <TableHead>Passport</TableHead>
+                            <TableHead>Departure</TableHead>
+                            <TableHead>Total Amount</TableHead>
+                            <TableHead>Amount Paid</TableHead>
+                            <TableHead>Remaining</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Actions</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {filteredWithoutTransportRecords.map((record) => (
+                            <TableRow key={record.id}>
+                              <TableCell className="font-medium">
+                                {record.passengerName || record.passenger_name}
+                              </TableCell>
+                              <TableCell>
+                                {record.passportNumber || record.passport_number}
+                              </TableCell>
+                              <TableCell>
+                                {new Date(
                                   record.flightDepartureDate ||
                                     record.flight_departure_date,
-                                )}
-                              </span>
-                            </TableCell>
-                            <TableCell>
-                              {formatCurrency(
-                                record.totalAmount || record.total_amount || 0,
-                              )}
-                            </TableCell>
-                            <TableCell>
-                              {formatCurrency(
-                                record.amountPaid || record.amount_paid || 0,
-                              )}
-                            </TableCell>
-                            <TableCell>
-                              <span
-                                className={
-                                  (record.remainingAmount ||
-                                    record.remaining_amount ||
-                                    0) > 0
-                                    ? "text-orange-600 font-bold"
-                                    : "text-green-600 font-bold"
-                                }
-                              >
+                                ).toLocaleDateString()}
+                                <br />
+                                <span className="text-xs text-muted-foreground">
+                                  {getDayOfWeek(
+                                    record.flightDepartureDate ||
+                                      record.flight_departure_date,
+                                  )}
+                                </span>
+                              </TableCell>
+                              <TableCell>
                                 {formatCurrency(
-                                  record.remainingAmount ||
-                                    record.remaining_amount ||
-                                    0,
+                                  record.totalAmount || record.total_amount || 0,
                                 )}
-                              </span>
-                            </TableCell>
-                            <TableCell>
-                              <Badge
-                                variant={
-                                  (record.remainingAmount ||
+                              </TableCell>
+                              <TableCell>
+                                {formatCurrency(
+                                  record.amountPaid || record.amount_paid || 0,
+                                )}
+                              </TableCell>
+                              <TableCell>
+                                <span
+                                  className={
+                                    (record.remainingAmount ||
+                                      record.remaining_amount ||
+                                      0) > 0
+                                      ? "text-orange-600 font-bold"
+                                      : "text-green-600 font-bold"
+                                  }
+                                >
+                                  {formatCurrency(
+                                    record.remainingAmount ||
+                                      record.remaining_amount ||
+                                      0,
+                                  )}
+                                </span>
+                              </TableCell>
+                              <TableCell>
+                                <Badge
+                                  variant={
+                                    (record.remainingAmount ||
+                                      record.remaining_amount ||
+                                      0) > 0
+                                      ? "destructive"
+                                      : "default"
+                                  }
+                                >
+                                  {(record.remainingAmount ||
                                     record.remaining_amount ||
                                     0) > 0
-                                    ? "destructive"
-                                    : "default"
-                                }
-                              >
-                                {(record.remainingAmount ||
-                                  record.remaining_amount ||
-                                  0) > 0
-                                  ? "Pending"
-                                  : "Paid"}
-                              </Badge>
-                            </TableCell>
-                            <TableCell>
-                              <div className="flex space-x-1">
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  onClick={() => {
-                                    setSelectedRecord(record);
-                                    setIsViewDialogOpen(true);
-                                  }}
-                                  title="View Details"
-                                >
-                                  <Eye className="h-3 w-3" />
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  onClick={() =>
-                                    handleEditWithoutTransport(record)
-                                  }
-                                  title="Edit Record"
-                                >
-                                  <Edit className="h-3 w-3" />
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  onClick={() =>
-                                    handleDeleteWithoutTransport(record.id!)
-                                  }
-                                  title="Delete Record"
-                                  className="text-red-600 hover:text-red-700"
-                                >
-                                  <Trash2 className="h-3 w-3" />
-                                </Button>
-                              </div>
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </div>
+                                    ? "Pending"
+                                    : "Paid"}
+                                </Badge>
+                              </TableCell>
+                              <TableCell>
+                                <div className="flex space-x-1">
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      setSelectedRecord(record);
+                                      setIsViewDialogOpen(true);
+                                    }}
+                                    title="View Details"
+                                  >
+                                    <Eye className="h-3 w-3" />
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() =>
+                                      handleEditWithoutTransport(record)
+                                    }
+                                    title="Edit Record"
+                                  >
+                                    <Edit className="h-3 w-3" />
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() =>
+                                      handleDeleteWithoutTransport(record.id!)
+                                    }
+                                    title="Delete Record"
+                                    className="text-red-600 hover:text-red-700"
+                                  >
+                                    <Trash2 className="h-3 w-3" />
+                                  </Button>
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </>
                 ) : (
                   <div className="text-center py-12">
                     <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
