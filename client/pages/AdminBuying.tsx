@@ -346,7 +346,7 @@ export default function AdminBuying() {
       errors.agentName = "এজেন্টের নাম আবশ্যক / Agent name is required";
     } else if (formData.agentName.trim().length < 3) {
       errors.agentName =
-        "এজেন্টের নাম কমপক্ষে ৩ অক্ষর হতে হ���ে / Agent name must be at least 3 characters";
+        "এজেন্টের নাম কমপক্ষে ৩ অক���ষর হতে হ���ে / Agent name must be at least 3 characters";
     }
 
     // Agent contact validation
@@ -377,7 +377,7 @@ export default function AdminBuying() {
     if (totalCost > 50000000) {
       // 5 crore limit
       errors.general =
-        "মোট খরচ ৫ কোটি টাকার বেশি হতে পারে না / Total cost cannot exceed ৳5 crore";
+        "মোট খরচ ৫ কোটি টাকার বেশি হতে প���রে না / Total cost cannot exceed ৳5 crore";
     }
 
     return errors;
@@ -502,7 +502,7 @@ export default function AdminBuying() {
     const financials = calculateFinancials();
     if (financials.totalCost <= 0) {
       toast({
-        title: "আর্থিক ত্রুটি / Financial Error",
+        title: "আর্থিক ত্রুট�� / Financial Error",
         description:
           "মোট খরচ শূন্যের চেয়ে বেশি হতে হবে / Total cost must be greater than zero",
         variant: "destructive",
@@ -1435,7 +1435,7 @@ export default function AdminBuying() {
                                 {purchasesError}
                               </p>
                               <Button
-                                onClick={loadPastPurchases}
+                                onClick={() => loadPastPurchases()}
                                 variant="outline"
                                 size="sm"
                                 className="font-body"
