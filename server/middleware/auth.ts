@@ -160,8 +160,8 @@ export function logActivity(action: string, entityType: string) {
       action,
       entityType,
       userId: req.user?.id,
-      ipAddress: req.ip || req.connection.remoteAddress,
-      userAgent: req.get("User-Agent"),
+      ipAddress: req.ip || "127.0.0.1",
+      userAgent: req.get("User-Agent") || "Unknown",
     };
     next();
   };
