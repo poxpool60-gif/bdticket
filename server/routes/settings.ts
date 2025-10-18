@@ -167,7 +167,7 @@ router.put(
           updates: settingsToUpdate,
           updated_by: req.user!.name,
         }),
-        ip_address: req.ip || req.connection.remoteAddress,
+        ip_address: req.ip || "127.0.0.1",
         user_agent: req.get("User-Agent"),
       });
 
@@ -249,7 +249,7 @@ router.put(
           new_value: stringValue,
           updated_by: req.user!.name,
         }),
-        ip_address: req.ip || req.connection.remoteAddress,
+        ip_address: req.ip || "127.0.0.1",
         user_agent: req.get("User-Agent"),
       });
 
@@ -317,7 +317,7 @@ router.get(
           format,
           exported_by: req.user!.name,
         }),
-        ip_address: req.ip || req.connection.remoteAddress,
+        ip_address: req.ip || "127.0.0.1",
         user_agent: req.get("User-Agent"),
       });
     } catch (error) {
