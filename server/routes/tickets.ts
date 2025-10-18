@@ -309,8 +309,8 @@ router.patch("/:id/status", async (req: Request, res: Response) => {
           old_status: ticket.status,
           new_status: status,
         }),
-        ip_address: req.ip || req.connection.remoteAddress,
-        user_agent: req.get("User-Agent"),
+        ip_address: req.ip || "127.0.0.1",
+        user_agent: req.get("User-Agent") || "Unknown",
       });
 
       res.json({
