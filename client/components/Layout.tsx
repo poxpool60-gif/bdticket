@@ -178,25 +178,25 @@ export default function Layout({ children }: LayoutProps) {
 
       <div className="flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden md:flex md:flex-col w-64 luxury-card shadow-lg border-r border-border/30 h-[calc(100vh-73px)] backdrop-blur-md">
-          <nav className="flex-1 p-4 space-y-2">
+        <aside className="hidden md:flex md:flex-col w-56 lg:w-64 luxury-card shadow-lg border-r border-border/30 h-[calc(100vh-73px)] backdrop-blur-md overflow-y-auto scrollbar-hide">
+          <nav className="flex-1 p-3 lg:p-4 space-y-1">
             {visibleNavItems.map((item) => (
               <NavLink key={item.path} item={item} />
             ))}
           </nav>
 
           {/* User info at bottom */}
-          <div className="p-4 border-t border-border/30 bg-gradient-to-r from-cream-100 to-cream-200">
-            <div className="flex items-center space-x-3 animate-velvet-slide">
-              <div className="p-2 bg-gradient-to-br from-luxury-gold/20 to-luxury-bronze/20 rounded-full">
-                <User className="h-4 w-4 text-primary" />
+          <div className="p-3 lg:p-4 border-t border-border/30 bg-gradient-to-r from-cream-100 to-cream-200 flex-shrink-0">
+            <div className="flex items-center space-x-2 lg:space-x-3 animate-velvet-slide">
+              <div className="p-1.5 lg:p-2 bg-gradient-to-br from-luxury-gold/20 to-luxury-bronze/20 rounded-full">
+                <User className="h-3 lg:h-4 w-3 lg:w-4 text-primary" />
               </div>
-              <div>
-                <p className="font-body font-medium text-sm text-foreground">
+              <div className="min-w-0">
+                <p className="font-body font-medium text-xs lg:text-sm text-foreground truncate">
                   {user.name}
                 </p>
-                <p className="font-body text-xs text-foreground/60 capitalize">
-                  {user.role} Account
+                <p className="font-body text-xs text-foreground/60 capitalize truncate">
+                  {user.role}
                 </p>
               </div>
             </div>
@@ -256,12 +256,13 @@ export default function Layout({ children }: LayoutProps) {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 p-4 md:p-6 overflow-auto bg-gradient-to-br from-transparent to-cream-50/30">
+        <main className="flex-1 p-3 sm:p-4 md:p-6 overflow-auto bg-gradient-to-br from-transparent to-cream-50/30 will-change-scroll">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+            style={{ transformOrigin: "top" }}
           >
             {children}
           </motion.div>
