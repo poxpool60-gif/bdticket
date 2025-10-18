@@ -328,6 +328,42 @@ layer(fonts);
     }
   }
 
+  /* Optimize animations on mobile devices */
+  @media (max-width: 768px) {
+    /* Reduce expensive animations on mobile */
+    .animate-glow,
+    .animate-float {
+      animation-duration: 4s;
+      will-change: auto;
+    }
+
+    .animate-luxury-fade {
+      animation-duration: 0.3s;
+    }
+
+    .animate-velvet-slide {
+      animation-duration: 0.2s;
+    }
+
+    /* Use transform instead of expensive properties */
+    * {
+      backface-visibility: hidden;
+      perspective: 1000px;
+    }
+
+    /* Disable hover animations on touch devices */
+    @media (hover: none) {
+      button:hover,
+      a:hover {
+        transform: none;
+      }
+
+      .hover\:scale-105:hover {
+        transform: none;
+      }
+    }
+  }
+
   /* Optimize scrollbars */
   ::-webkit-scrollbar {
     width: 8px;
