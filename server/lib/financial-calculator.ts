@@ -388,7 +388,7 @@ export function calculateOptimalSellingPrice(
   const countryAvg = db
     .prepare(
       `
-    SELECT AVG(selling_price) as avg_price
+    SELECT AVG(b.selling_price) as avg_price
     FROM bookings b
     JOIN tickets t ON b.ticket_id = t.id
     JOIN ticket_batches tb ON t.batch_id = tb.id
