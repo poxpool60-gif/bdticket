@@ -714,4 +714,295 @@ layer(fonts);
   .safe-area-right {
     padding-right: env(safe-area-inset-right);
   }
+
+  /* Mobile input group optimization */
+  .mobile-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .mobile-input-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+
+  .mobile-input-group input,
+  .mobile-input-group textarea,
+  .mobile-input-group select {
+    width: 100%;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-input-group {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+
+    .mobile-input-group label {
+      flex-shrink: 0;
+      min-width: 100px;
+    }
+
+    .mobile-input-group input,
+    .mobile-input-group textarea,
+    .mobile-input-group select {
+      flex: 1;
+    }
+  }
+
+  /* Mobile form grid optimization */
+  .mobile-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-form-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-form-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  /* Mobile dialog optimization */
+  .mobile-dialog {
+    max-height: 90vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Mobile card grid optimization */
+  .mobile-card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-card-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-card-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  /* Mobile table optimization */
+  .mobile-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .mobile-table-wrapper th,
+  .mobile-table-wrapper td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .mobile-table-wrapper th {
+    background-color: hsl(var(--secondary));
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-table-wrapper {
+      font-size: 0.75rem;
+    }
+
+    .mobile-table-wrapper th,
+    .mobile-table-wrapper td {
+      padding: 0.5rem;
+    }
+  }
+
+  /* Mobile search optimization */
+  .mobile-search-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--input));
+  }
+
+  .mobile-search-input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .mobile-search-input:focus {
+    outline: none;
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+  }
+
+  /* Mobile select optimization */
+  .mobile-select-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .mobile-select-wrapper select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    padding-right: 2.5rem;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--input));
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem 1.25rem;
+  }
+
+  .mobile-select-wrapper select:focus {
+    outline: none;
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+  }
+
+  /* Mobile badge optimization */
+  .mobile-badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Mobile empty state */
+  .mobile-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    text-align: center;
+    min-height: 300px;
+  }
+
+  .mobile-empty-state-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+
+  .mobile-empty-state-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .mobile-empty-state-text {
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 1.5rem;
+  }
+
+  /* Mobile pagination optimization */
+  .mobile-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .mobile-pagination button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--background));
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-pagination button:hover {
+    background-color: hsl(var(--secondary));
+  }
+
+  .mobile-pagination button.active {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--primary));
+  }
+
+  /* Mobile list optimization */
+  .mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .mobile-list-item {
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    transition: all 0.2s ease;
+  }
+
+  .mobile-list-item:active {
+    background-color: hsl(var(--secondary));
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) {
+    .mobile-list-item:hover {
+      background-color: hsl(var(--secondary));
+    }
+  }
+
+  /* Loading skeleton optimization for mobile */
+  .mobile-skeleton {
+    background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--card)) 50%, hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
 }
