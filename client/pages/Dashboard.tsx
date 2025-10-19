@@ -335,39 +335,41 @@ export default function Dashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.5 }}
-        className="grid grid-cols-1 lg:grid-cols-3 gap-4"
+        className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4"
       >
         {/* Performance Metrics */}
         <Card className="luxury-card border-0 lg:col-span-2">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="font-heading velvet-text flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5" />
-                  Real-time Analytics
+          <CardHeader className="p-3 sm:p-4 md:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <CardTitle className="font-heading velvet-text flex items-center gap-2 text-base sm:text-lg">
+                  <BarChart3 className="h-4 sm:h-5 w-4 sm:w-5 flex-shrink-0" />
+                  <span className="truncate">Real-time Analytics</span>
                 </CardTitle>
-                <CardDescription className="font-body">
+                <CardDescription className="font-body text-xs sm:text-sm mt-1">
                   Live business metrics • Updated {lastUpdated.toLocaleTimeString()}
                 </CardDescription>
               </div>
-              <div className="flex items-center gap-2">
-                <Badge variant={autoRefresh ? "default" : "secondary"} className="touch-target">
-                  <Zap className="h-3 w-3 mr-1" />
-                  {autoRefresh ? 'Live' : 'Paused'}
+              <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                <Badge variant={autoRefresh ? "default" : "secondary"} className="touch-target whitespace-nowrap text-xs">
+                  <Zap className="h-3 w-3 mr-0.5 sm:mr-1" />
+                  <span className="hidden sm:inline">{autoRefresh ? 'Live' : 'Paused'}</span>
+                  <span className="sm:hidden">{autoRefresh ? 'ON' : 'OFF'}</span>
                 </Badge>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setAutoRefresh(!autoRefresh)}
-                  className="touch-target"
+                  className="touch-target text-xs"
                 >
-                  {autoRefresh ? 'Pause' : 'Resume'}
+                  <span className="hidden sm:inline">{autoRefresh ? 'Pause' : 'Resume'}</span>
+                  <span className="sm:hidden">{autoRefresh ? '⏸' : '▶'}</span>
                 </Button>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <CardContent className="space-y-4 p-3 sm:p-4 md:p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-body text-foreground/70">Profit Margin</span>
