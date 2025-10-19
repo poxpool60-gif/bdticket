@@ -297,15 +297,15 @@ export default function Dashboard() {
         transition={{ duration: 0.5 }}
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
-          <div className="flex items-center space-x-4">
-            <div className="p-3 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-full animate-glow animate-float">
-              <Users className="h-6 w-6 text-white" />
+          <div className="flex items-center space-x-2 sm:space-x-4 min-w-0">
+            <div className="p-2 sm:p-3 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-full animate-glow animate-float flex-shrink-0">
+              <Users className="h-5 sm:h-6 w-5 sm:w-6 text-white" />
             </div>
-            <div>
-              <h1 className="text-3xl font-heading font-bold velvet-text">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-heading font-bold velvet-text line-clamp-2">
                 Welcome back, {user.name}
               </h1>
-              <p className="text-foreground/70 font-body capitalize">
+              <p className="text-xs sm:text-sm text-foreground/70 font-body capitalize">
                 {user.role} Dashboard • BD TicketPro
               </p>
             </div>
@@ -315,16 +315,16 @@ export default function Dashboard() {
             onClick={() => loadDashboardStats()}
             variant="outline"
             size="sm"
-            className="font-body hover:scale-105 transform transition-all duration-200"
+            className="font-body hover:scale-105 transform transition-all duration-200 touch-target flex-shrink-0"
           >
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Refresh
+            <RefreshCw className="h-4 w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">Refresh</span>
           </Button>
         </div>
       </motion.div>
 
-      {/* Stats Grid */}
-      <div className="responsive-grid">
+      {/* Stats Grid - Mobile optimized */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
         {tilesToShow.map((tile, index) => (
           <DashboardTile key={tile.title} {...tile} delay={index * 0.1} />
         ))}
