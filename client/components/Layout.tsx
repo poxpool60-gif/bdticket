@@ -180,20 +180,20 @@ export default function Layout({ children }: LayoutProps) {
 
       <div className="flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden md:flex md:flex-col w-56 lg:w-64 luxury-card shadow-lg border-r border-border/30 h-[calc(100vh-73px)] backdrop-blur-md overflow-y-auto scrollbar-hide">
-          <nav className="flex-1 p-3 lg:p-4 space-y-1">
+        <aside className="hidden md:flex md:flex-col w-48 lg:w-56 xl:w-64 luxury-card shadow-lg border-r border-border/30 h-[calc(100vh-73px)] backdrop-blur-md overflow-y-auto scrollbar-hide will-change-transform">
+          <nav className="flex-1 p-2 lg:p-3 space-y-0.5">
             {visibleNavItems.map((item) => (
               <NavLink key={item.path} item={item} />
             ))}
           </nav>
 
           {/* User info at bottom */}
-          <div className="p-3 lg:p-4 border-t border-border/30 bg-gradient-to-r from-cream-100 to-cream-200 flex-shrink-0">
+          <div className="p-2 lg:p-3 border-t border-border/30 bg-gradient-to-r from-cream-100 to-cream-200 flex-shrink-0 safe-area-bottom">
             <div className="flex items-center space-x-2 lg:space-x-3 animate-velvet-slide">
-              <div className="p-1.5 lg:p-2 bg-gradient-to-br from-luxury-gold/20 to-luxury-bronze/20 rounded-full">
+              <div className="p-1.5 bg-gradient-to-br from-luxury-gold/20 to-luxury-bronze/20 rounded-full flex-shrink-0">
                 <User className="h-3 lg:h-4 w-3 lg:w-4 text-primary" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-body font-medium text-xs lg:text-sm text-foreground truncate">
                   {user.name}
                 </p>
@@ -211,44 +211,46 @@ export default function Layout({ children }: LayoutProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             className="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <motion.aside
-              initial={{ x: -300 }}
+              initial={{ x: -280 }}
               animate={{ x: 0 }}
-              exit={{ x: -300 }}
-              className="w-64 luxury-card h-full shadow-2xl backdrop-blur-md"
+              exit={{ x: -280 }}
+              transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="w-64 sm:w-72 luxury-card h-full shadow-2xl backdrop-blur-md flex flex-col safe-area-bottom will-change-transform"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="p-4 border-b border-border/30">
+              <div className="p-3 sm:p-4 border-b border-border/30 flex-shrink-0 safe-area-top">
                 <div className="flex items-center space-x-2">
-                  <div className="p-2 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-lg animate-glow">
+                  <div className="p-2 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-lg animate-glow flex-shrink-0">
                     <Plane className="h-5 w-5 text-white" />
                   </div>
-                  <h1 className="font-heading font-bold text-lg velvet-text">
+                  <h1 className="font-heading font-bold text-lg velvet-text truncate">
                     BD TicketPro
                   </h1>
                 </div>
               </div>
 
-              <nav className="flex-1 p-4 space-y-2">
+              <nav className="flex-1 p-2 sm:p-3 space-y-1 overflow-y-auto -webkit-overflow-scrolling: touch">
                 {visibleNavItems.map((item) => (
                   <NavLink key={item.path} item={item} />
                 ))}
               </nav>
 
-              <div className="p-4 border-t border-border/30 bg-gradient-to-r from-cream-100 to-cream-200">
-                <div className="flex items-center space-x-3 animate-velvet-slide">
-                  <div className="p-2 bg-gradient-to-br from-luxury-gold/20 to-luxury-bronze/20 rounded-full">
+              <div className="p-3 sm:p-4 border-t border-border/30 bg-gradient-to-r from-cream-100 to-cream-200 flex-shrink-0 safe-area-bottom">
+                <div className="flex items-center space-x-2 sm:space-x-3 animate-velvet-slide">
+                  <div className="p-2 bg-gradient-to-br from-luxury-gold/20 to-luxury-bronze/20 rounded-full flex-shrink-0">
                     <User className="h-4 w-4 text-primary" />
                   </div>
-                  <div>
-                    <p className="font-body font-medium text-sm text-foreground">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-body font-medium text-sm text-foreground truncate">
                       {user.name}
                     </p>
-                    <p className="font-body text-xs text-foreground/60 capitalize">
-                      {user.role} Account
+                    <p className="font-body text-xs text-foreground/60 capitalize truncate">
+                      {user.role}
                     </p>
                   </div>
                 </div>
@@ -258,7 +260,7 @@ export default function Layout({ children }: LayoutProps) {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 p-3 sm:p-4 md:p-6 overflow-auto bg-gradient-to-br from-transparent to-cream-50/30 will-change-scroll">
+        <main className="flex-1 p-3 sm:p-4 md:p-5 lg:p-6 overflow-auto bg-gradient-to-br from-transparent to-cream-50/30 will-change-scroll safe-area-bottom safe-area-right">
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 10 }}
