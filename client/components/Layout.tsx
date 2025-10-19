@@ -119,12 +119,14 @@ export default function Layout({ children }: LayoutProps) {
       <OnlineStatusIndicator />
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-50 luxury-card shadow-lg border-b border-border/30 backdrop-blur-md bg-gradient-to-r from-card to-cream-100">
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-3 safe-area-top">
           {/* Logo and Brand */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-cream-200/50 transition-all duration-200"
+              className="md:hidden p-2 rounded-lg hover:bg-cream-200/50 transition-all duration-200 flex-shrink-0 touch-target"
+              aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -133,12 +135,12 @@ export default function Layout({ children }: LayoutProps) {
               )}
             </button>
 
-            <Link to="/dashboard" className="flex items-center space-x-2">
-              <div className="p-2 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-lg animate-glow">
-                <Plane className="h-5 w-5 text-white" />
+            <Link to="/dashboard" className="flex items-center space-x-2 min-w-0 flex-shrink-0">
+              <div className="p-2 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-lg animate-glow flex-shrink-0">
+                <Plane className="h-4 sm:h-5 w-4 sm:w-5 text-white" />
               </div>
-              <div>
-                <h1 className="font-heading font-bold text-lg velvet-text">
+              <div className="hidden sm:block">
+                <h1 className="font-heading font-bold text-base sm:text-lg velvet-text whitespace-nowrap">
                   BD TicketPro
                 </h1>
               </div>
@@ -146,18 +148,18 @@ export default function Layout({ children }: LayoutProps) {
           </div>
 
           {/* User Profile and Actions */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-4 flex-shrink-0">
             <NotificationCenter />
 
             <div className="hidden sm:flex items-center space-x-2 animate-luxury-fade">
-              <div className="p-2 bg-gradient-to-br from-cream-200 to-cream-300 rounded-full">
-                <User className="h-4 w-4 text-foreground/70" />
+              <div className="p-2 bg-gradient-to-br from-cream-200 to-cream-300 rounded-full flex-shrink-0">
+                <User className="h-3 sm:h-4 w-3 sm:w-4 text-foreground/70" />
               </div>
-              <div className="text-right">
-                <p className="font-body font-medium text-sm text-foreground">
+              <div className="text-right hidden lg:block">
+                <p className="font-body font-medium text-xs sm:text-sm text-foreground truncate">
                   {user.name}
                 </p>
-                <p className="font-body text-xs text-foreground/60 capitalize">
+                <p className="font-body text-xs text-foreground/60 capitalize truncate">
                   {user.role}
                 </p>
               </div>
@@ -167,10 +169,10 @@ export default function Layout({ children }: LayoutProps) {
               onClick={handleLogout}
               variant="outline"
               size="sm"
-              className="font-body hover:scale-105 transform transition-all duration-200 border-border/50"
+              className="font-body hover:scale-105 transform transition-all duration-200 border-border/50 text-xs sm:text-sm touch-target"
             >
-              <LogOut className="h-4 w-4 mr-2" />
-              Logout
+              <LogOut className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
+              <span className="hidden xs:inline">Logout</span>
             </Button>
           </div>
         </div>
