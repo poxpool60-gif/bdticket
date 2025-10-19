@@ -1,14 +1,20 @@
-import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
+import React from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../ui/card";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface MobileResponsiveCardProps {
   title: string;
   description?: string;
   icon?: React.ReactNode;
   children: React.ReactNode;
-  variant?: 'default' | 'primary' | 'secondary';
+  variant?: "default" | "primary" | "secondary";
   isClickable?: boolean;
   onClick?: () => void;
   delay?: number;
@@ -24,16 +30,18 @@ export const MobileResponsiveCard: React.FC<MobileResponsiveCardProps> = ({
   description,
   icon,
   children,
-  variant = 'default',
+  variant = "default",
   isClickable = false,
   onClick,
   delay = 0,
   className,
 }) => {
   const variantStyles = {
-    default: 'luxury-card border-0',
-    primary: 'luxury-card border-0 bg-gradient-to-br from-primary/5 to-primary/2',
-    secondary: 'luxury-card border-0 bg-gradient-to-br from-secondary to-secondary/50',
+    default: "luxury-card border-0",
+    primary:
+      "luxury-card border-0 bg-gradient-to-br from-primary/5 to-primary/2",
+    secondary:
+      "luxury-card border-0 bg-gradient-to-br from-secondary to-secondary/50",
   };
 
   return (
@@ -48,12 +56,12 @@ export const MobileResponsiveCard: React.FC<MobileResponsiveCardProps> = ({
       <Card
         className={cn(
           variantStyles[variant],
-          'hover:shadow-lg transition-all duration-300 cursor-pointer',
-          isClickable && 'hover:ring-2 hover:ring-primary/20',
+          "hover:shadow-lg transition-all duration-300 cursor-pointer",
+          isClickable && "hover:ring-2 hover:ring-primary/20",
           className,
         )}
         onClick={isClickable ? onClick : undefined}
-        role={isClickable ? 'button' : undefined}
+        role={isClickable ? "button" : undefined}
         tabIndex={isClickable ? 0 : undefined}
       >
         <CardHeader className="p-3 sm:p-4 md:p-6 space-y-1 sm:space-y-2">
@@ -68,7 +76,9 @@ export const MobileResponsiveCard: React.FC<MobileResponsiveCardProps> = ({
                 </CardDescription>
               )}
             </div>
-            {icon && <div className="flex-shrink-0 text-2xl sm:text-3xl">{icon}</div>}
+            {icon && (
+              <div className="flex-shrink-0 text-2xl sm:text-3xl">{icon}</div>
+            )}
           </div>
         </CardHeader>
         <CardContent className="p-3 sm:p-4 md:p-6 pt-0 sm:pt-0 md:pt-0">

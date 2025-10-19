@@ -135,7 +135,10 @@ export default function Layout({ children }: LayoutProps) {
               )}
             </button>
 
-            <Link to="/dashboard" className="flex items-center space-x-2 min-w-0 flex-shrink-0">
+            <Link
+              to="/dashboard"
+              className="flex items-center space-x-2 min-w-0 flex-shrink-0"
+            >
               <div className="p-2 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-lg animate-glow flex-shrink-0">
                 <Plane className="h-4 sm:h-5 w-4 sm:w-5 text-white" />
               </div>

@@ -57,7 +57,10 @@ function CountryCard({ country, index }: CountryCardProps) {
       whileTap={{ scale: 0.98 }}
       className="w-full"
     >
-      <Link to={`/tickets/${country.code.toLowerCase()}`} className="block h-full">
+      <Link
+        to={`/tickets/${country.code.toLowerCase()}`}
+        className="block h-full"
+      >
         <Card className="h-full luxury-card hover:shadow-2xl transition-all duration-300 cursor-pointer group border-0 overflow-hidden relative touch-target">
           <div className="absolute inset-0 bg-gradient-to-br from-luxury-gold/5 to-luxury-bronze/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
@@ -74,7 +77,10 @@ function CountryCard({ country, index }: CountryCardProps) {
             aria-label="Availability status"
           ></div>
           <CardHeader className="text-center responsive-padding pb-2 relative z-10">
-            <div className="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform" aria-hidden="true">
+            <div
+              className="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform"
+              aria-hidden="true"
+            >
               {country.flag}
             </div>
             <CardTitle className="font-heading responsive-text velvet-text group-hover:text-primary transition-colors line-clamp-2">

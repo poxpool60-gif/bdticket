@@ -3,11 +3,13 @@
 ## Pre-Testing Setup
 
 ### Device Testing Platforms
+
 - **Chrome DevTools** (recommended for development)
 - **Firefox Developer Tools** (cross-browser testing)
 - **Real devices** (for accurate performance metrics)
 
 ### Responsive Breakpoints to Test
+
 - **iPhone SE**: 375×667px
 - **iPhone 12/13**: 390×844px
 - **iPhone 14 Pro Max**: 430×932px
@@ -22,6 +24,7 @@
 ### 1. Login Page ✓
 
 **Desktop (1024px+)**
+
 - [ ] Logo displays correctly
 - [ ] Form is centered with proper width
 - [ ] Demo credentials box is visible
@@ -29,12 +32,14 @@
 - [ ] Text is readable
 
 **Tablet (640px-1023px)**
+
 - [ ] Form is responsive
 - [ ] Demo credentials display properly
 - [ ] Buttons have 44px+ tap targets
 - [ ] Text size is readable without zoom
 
 **Mobile (0-639px)**
+
 - [ ] Full-width form with proper padding
 - [ ] Input fields stack vertically
 - [ ] Touch targets are 44×44px minimum
@@ -44,6 +49,7 @@
 - [ ] Font size prevents auto-zoom (16px minimum)
 
 **Performance**
+
 - [ ] Page loads < 1.5s on 3G
 - [ ] No layout shift during load
 - [ ] Smooth animations on mobile
@@ -54,6 +60,7 @@
 ### 2. Dashboard Page ✓
 
 **Mobile Layout (0-639px)**
+
 - [ ] Welcome header stacks properly
   - Icon and text on same line
   - Refresh button below or beside header
@@ -67,18 +74,21 @@
 - [ ] No cut-off content
 
 **Tablet (640px-1023px)**
+
 - [ ] Stats tiles display in 2 columns
 - [ ] Analytics card spans 2 columns
 - [ ] Quick stats card is visible
 - [ ] Layout balances content
 
 **Touch & Interaction**
+
 - [ ] Refresh button has 44px+ height
 - [ ] Auto-refresh toggle works smoothly
 - [ ] All badges and buttons are tappable
 - [ ] No accidental taps on adjacent elements
 
 **Performance**
+
 - [ ] Dashboard loads data without blocking UI
 - [ ] Stats animate smoothly (60fps)
 - [ ] No jank when toggling auto-refresh
@@ -89,6 +99,7 @@
 ### 3. Countries Page
 
 **Mobile Layout**
+
 - [ ] Country list scrolls smoothly
 - [ ] Each country card is touch-friendly
 - [ ] Card content doesn't overflow
@@ -96,11 +107,13 @@
 - [ ] Search bar is accessible at top
 
 **Touch Targets**
+
 - [ ] Country cards are 44px+ in height
 - [ ] Links are 44×44px minimum
 - [ ] Action buttons are clearly tappable
 
 **Responsiveness**
+
 - [ ] Single column on mobile
 - [ ] 2-3 columns on tablet/desktop
 - [ ] Spacing adapts to screen size
@@ -111,18 +124,21 @@
 ### 4. Tickets Page
 
 **Mobile Form & Filters**
+
 - [ ] Search input is full width with 16px font
 - [ ] Filter dropdowns display properly (no clipping)
 - [ ] All form fields have 44px minimum height
 - [ ] Form grid adapts (1 column on mobile)
 
 **Table Display**
+
 - [ ] Table scrolls horizontally on mobile
 - [ ] Scrollbar is smooth and easy to use
 - [ ] Sticky header stays visible while scrolling
 - [ ] Important columns (status, price) visible first
 
 **Action Buttons**
+
 - [ ] View/Book buttons are 44×44px
 - [ ] Button spacing prevents misclicks
 - [ ] Modal dialogs fit on screen
@@ -133,18 +149,21 @@
 ### 5. Bookings Page
 
 **List Display**
+
 - [ ] Booking items display as cards
 - [ ] Each card is full-width with padding
 - [ ] Card spacing is consistent (0.75rem gap)
 - [ ] Status badges are visible and clear
 
 **Expandable Content**
+
 - [ ] Booking details expand smoothly
 - [ ] Expanded content doesn't overflow
 - [ ] Close animation is smooth
 - [ ] No content hidden behind keyboard
 
 **Mobile UX**
+
 - [ ] Search bar is above list
 - [ ] Status filters are accessible
 - [ ] Action buttons (confirm, cancel) are 44px+
@@ -155,17 +174,20 @@
 ### 6. Admin Buying Page (If Testing as Admin)
 
 **Form Layout**
+
 - [ ] All form fields stack vertically (mobile)
 - [ ] Form adapts to 2 columns on tablet
 - [ ] Each input is 16px font (prevents zoom)
 - [ ] Labels are visible and associated
 
 **File Upload**
+
 - [ ] File upload button is 44px+ in height
 - [ ] File preview displays properly
 - [ ] Upload progress is visible
 
 **Table & Charts**
+
 - [ ] Table scrolls horizontally
 - [ ] Charts are readable at small sizes
 - [ ] Metrics display properly formatted
@@ -176,12 +198,14 @@
 ### 7. Navigation (All Pages)
 
 **Mobile Header**
+
 - [ ] Logo visible (no text on very small screens)
 - [ ] Hamburger menu is 44×44px
 - [ ] Menu icon is clearly visible
 - [ ] Notification bell is accessible
 
 **Mobile Menu**
+
 - [ ] Menu opens from left side
 - [ ] Menu slides smoothly (animation works)
 - [ ] Menu background darkens page
@@ -191,6 +215,7 @@
 - [ ] Close animation is smooth
 
 **Desktop Sidebar**
+
 - [ ] Sidebar doesn't overlay content
 - [ ] Icons and labels visible
 - [ ] Active route is highlighted
@@ -213,6 +238,7 @@ Target Metrics:
 ### Mobile Performance Tests
 
 **3G Network (Chrome DevTools)**
+
 1. Open DevTools > Network tab
 2. Set throttling to "Slow 3G"
 3. Reload page
@@ -222,6 +248,7 @@ Target Metrics:
    - [ ] API calls are cached after first load
 
 **Low-End Device Simulation**
+
 1. Open DevTools > Performance
 2. Set CPU throttling to 4x slowdown
 3. Reload page
@@ -235,18 +262,21 @@ Target Metrics:
 ## Accessibility Testing
 
 ### Touch Targets & Spacing
+
 - [ ] All buttons are 44×44px minimum
 - [ ] Spacing between buttons prevents misclicks
 - [ ] Text is readable (min 16px on mobile)
 - [ ] Color contrast is sufficient (4.5:1)
 
 ### Keyboard Navigation
+
 - [ ] Tab order is logical
 - [ ] Focus indicators are visible
 - [ ] All features accessible via keyboard
 - [ ] No keyboard traps
 
 ### Screen Reader Testing
+
 - [ ] Page structure is semantic
 - [ ] Images have alt text
 - [ ] Form labels are associated
@@ -257,12 +287,14 @@ Target Metrics:
 ## Animation & Interaction
 
 ### Animations
+
 - [ ] Animations are smooth (60fps)
 - [ ] No jank during scroll
 - [ ] Animations complete quickly on mobile
 - [ ] `prefers-reduced-motion` is respected
 
 ### Gestures
+
 - [ ] Scroll works smoothly
 - [ ] Pull-to-refresh supported (if implemented)
 - [ ] Swipe gestures work (if implemented)
@@ -273,12 +305,14 @@ Target Metrics:
 ## Network & Caching
 
 ### Service Worker
+
 - [ ] Service Worker registers on first load
 - [ ] Assets cache properly
 - [ ] Offline fallback works
 - [ ] Cache updates when needed
 
 ### API Caching
+
 - [ ] Repeated requests use cache
 - [ ] Real-time data updates when needed
 - [ ] No excessive network requests
@@ -289,18 +323,21 @@ Target Metrics:
 ## Browser Compatibility
 
 ### iOS Safari
+
 - [ ] Text zoom behaves correctly
 - [ ] Fixed header stays visible
 - [ ] Modals close properly
 - [ ] Inputs don't scroll page unexpectedly
 
 ### Chrome Mobile
+
 - [ ] Page renders correctly
 - [ ] Smooth scrolling works
 - [ ] Safe area respected (notches)
 - [ ] Dynamic viewport working
 
 ### Firefox Mobile
+
 - [ ] Layout matches Chrome
 - [ ] All interactions work
 - [ ] Performance acceptable
@@ -311,12 +348,14 @@ Target Metrics:
 ## Device-Specific Tests
 
 ### iPhone (iOS)
+
 - [ ] Safe area insets respected (notch/Dynamic Island)
 - [ ] Status bar color matches theme
 - [ ] Keyboard doesn't hide important content
 - [ ] Web app can be installed to home screen
 
 ### Android
+
 - [ ] Gesture navigation doesn't conflict
 - [ ] Back button behavior correct
 - [ ] Navigation bar color matches theme
@@ -326,20 +365,21 @@ Target Metrics:
 
 ## Common Issues to Check
 
-| Issue | How to Test | Fix |
-|-------|------------|-----|
-| Text zooms on focus | Tap text input | Ensure font-size ≥ 16px |
-| Layout shift | Reload page, watch for jumps | Add explicit dimensions to images |
-| Overflow | Rotate device | Check max-width constraints |
-| Slow scroll | Scroll list with 100+ items | Implement virtualization or pagination |
-| Jank animations | Check DevTools Performance | Use transform/opacity only |
-| Poor touch accuracy | Try tapping small buttons | Increase touch target to 44px+ |
+| Issue               | How to Test                  | Fix                                    |
+| ------------------- | ---------------------------- | -------------------------------------- |
+| Text zooms on focus | Tap text input               | Ensure font-size ≥ 16px                |
+| Layout shift        | Reload page, watch for jumps | Add explicit dimensions to images      |
+| Overflow            | Rotate device                | Check max-width constraints            |
+| Slow scroll         | Scroll list with 100+ items  | Implement virtualization or pagination |
+| Jank animations     | Check DevTools Performance   | Use transform/opacity only             |
+| Poor touch accuracy | Try tapping small buttons    | Increase touch target to 44px+         |
 
 ---
 
 ## Testing Workflow
 
 ### Development Testing (Frequent)
+
 ```bash
 # 1. Use Chrome DevTools on desktop
 # 2. Test at mobile breakpoint (375px width)
@@ -349,6 +389,7 @@ Target Metrics:
 ```
 
 ### QA Testing (Before Release)
+
 ```bash
 # 1. Test on real iPhone and Android device
 # 2. Test on slow network (3G throttling)
@@ -358,6 +399,7 @@ Target Metrics:
 ```
 
 ### Performance Testing (Monthly)
+
 ```bash
 # 1. Run Lighthouse audit
 # 2. Check Web Vitals with real data
@@ -371,29 +413,34 @@ Target Metrics:
 ## Quick Debug Commands
 
 **Check Service Worker Status:**
+
 ```javascript
-navigator.serviceWorker.getRegistrations().then(registrations => {
-  console.log('Service Workers:', registrations);
+navigator.serviceWorker.getRegistrations().then((registrations) => {
+  console.log("Service Workers:", registrations);
 });
 ```
 
 **Clear All Caches:**
+
 ```javascript
-caches.keys().then(names => {
-  names.forEach(name => caches.delete(name));
+caches.keys().then((names) => {
+  names.forEach((name) => caches.delete(name));
 });
 ```
 
 **Monitor Performance:**
+
 ```javascript
-import { performanceMonitor } from '@/lib/performance-monitor';
+import { performanceMonitor } from "@/lib/performance-monitor";
 performanceMonitor.logMetrics();
 ```
 
 **Simulate Slow Network:**
+
 - DevTools > Network tab > Throttling dropdown > "Slow 3G"
 
 **Simulate Slow Device:**
+
 - DevTools > More tools > Performance > Disable JavaScript > Settings > CPU 4x slowdown
 
 ---

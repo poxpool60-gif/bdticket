@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from "react";
 
 /**
  * Breakpoints for responsive design
@@ -9,7 +9,7 @@ export const BREAKPOINTS = {
   md: 768,
   lg: 1024,
   xl: 1280,
-  '2xl': 1536,
+  "2xl": 1536,
 } as const;
 
 export type BreakpointKey = keyof typeof BREAKPOINTS;
@@ -19,18 +19,18 @@ export type BreakpointKey = keyof typeof BREAKPOINTS;
  * Returns the current breakpoint and helper functions
  */
 export const useMobileLayout = () => {
-  const [breakpoint, setBreakpoint] = useState<BreakpointKey>('lg');
+  const [breakpoint, setBreakpoint] = useState<BreakpointKey>("lg");
   const [windowWidth, setWindowWidth] = useState<number>(
-    typeof window !== 'undefined' ? window.innerWidth : 1024,
+    typeof window !== "undefined" ? window.innerWidth : 1024,
   );
 
   const getBreakpoint = useCallback((width: number): BreakpointKey => {
-    if (width >= BREAKPOINTS['2xl']) return '2xl';
-    if (width >= BREAKPOINTS.xl) return 'xl';
-    if (width >= BREAKPOINTS.lg) return 'lg';
-    if (width >= BREAKPOINTS.md) return 'md';
-    if (width >= BREAKPOINTS.sm) return 'sm';
-    return 'mobile';
+    if (width >= BREAKPOINTS["2xl"]) return "2xl";
+    if (width >= BREAKPOINTS.xl) return "xl";
+    if (width >= BREAKPOINTS.lg) return "lg";
+    if (width >= BREAKPOINTS.md) return "md";
+    if (width >= BREAKPOINTS.sm) return "sm";
+    return "mobile";
   }, []);
 
   useEffect(() => {
@@ -44,18 +44,18 @@ export const useMobileLayout = () => {
     setBreakpoint(getBreakpoint(windowWidth));
 
     // Add resize listener
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, [getBreakpoint, windowWidth]);
 
   return {
     breakpoint,
     windowWidth,
-    isMobile: breakpoint === 'mobile',
-    isSmall: breakpoint === 'mobile' || breakpoint === 'sm',
-    isTablet: breakpoint === 'md' || breakpoint === 'lg',
-    isDesktop: breakpoint === 'lg' || breakpoint === 'xl',
-    isLargeDesktop: breakpoint === 'xl' || breakpoint === '2xl',
+    isMobile: breakpoint === "mobile",
+    isSmall: breakpoint === "mobile" || breakpoint === "sm",
+    isTablet: breakpoint === "md" || breakpoint === "lg",
+    isDesktop: breakpoint === "lg" || breakpoint === "xl",
+    isLargeDesktop: breakpoint === "xl" || breakpoint === "2xl",
   };
 };
 
@@ -67,9 +67,9 @@ export const useTouchDevice = () => {
 
   useEffect(() => {
     const isTouchDevice =
-      typeof window !== 'undefined' &&
-      (typeof window.ontouchstart !== 'undefined' ||
-        typeof (window as any).ontouchstart !== 'undefined' ||
+      typeof window !== "undefined" &&
+      (typeof window.ontouchstart !== "undefined" ||
+        typeof (window as any).ontouchstart !== "undefined" ||
         (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
         (navigator.msMaxTouchPoints && navigator.msMaxTouchPoints > 0));
 
@@ -86,15 +86,15 @@ export const usePrefersReducedMotion = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     setPrefersReducedMotion(mediaQuery.matches);
 
     const handleChange = (e: MediaQueryListEvent) => {
       setPrefersReducedMotion(e.matches);
     };
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   return prefersReducedMotion;
@@ -107,15 +107,15 @@ export const usePrefersHighContrast = () => {
   const [prefersHighContrast, setPrefersHighContrast] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-contrast: more)');
+    const mediaQuery = window.matchMedia("(prefers-contrast: more)");
     setPrefersHighContrast(mediaQuery.matches);
 
     const handleChange = (e: MediaQueryListEvent) => {
       setPrefersHighContrast(e.matches);
     };
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   return prefersHighContrast;
@@ -128,15 +128,15 @@ export const usePrefersDarkMode = () => {
   const [prefersDark, setPrefersDark] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     setPrefersDark(mediaQuery.matches);
 
     const handleChange = (e: MediaQueryListEvent) => {
       setPrefersDark(e.matches);
     };
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   return prefersDark;
@@ -161,20 +161,20 @@ export const useSavesData = () => {
  */
 export const useEffectiveConnection = () => {
   const [effectiveType, setEffectiveType] = useState<
-    '4g' | '3g' | '2g' | 'slow-2g' | 'unknown'
-  >('4g');
+    "4g" | "3g" | "2g" | "slow-2g" | "unknown"
+  >("4g");
 
   useEffect(() => {
     const connection = (navigator as any).connection;
     if (connection) {
-      setEffectiveType(connection.effectiveType || '4g');
+      setEffectiveType(connection.effectiveType || "4g");
 
       const handleChange = () => {
-        setEffectiveType(connection.effectiveType || '4g');
+        setEffectiveType(connection.effectiveType || "4g");
       };
 
-      connection.addEventListener('change', handleChange);
-      return () => connection.removeEventListener('change', handleChange);
+      connection.addEventListener("change", handleChange);
+      return () => connection.removeEventListener("change", handleChange);
     }
   }, []);
 
@@ -193,25 +193,33 @@ export const useSafeArea = () => {
   });
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
 
     const updateSafeArea = () => {
       const computedStyle = getComputedStyle(document.documentElement);
       setSafeArea({
-        top: parseInt(computedStyle.getPropertyValue('--safe-area-inset-top') || '0'),
-        right: parseInt(computedStyle.getPropertyValue('--safe-area-inset-right') || '0'),
-        bottom: parseInt(computedStyle.getPropertyValue('--safe-area-inset-bottom') || '0'),
-        left: parseInt(computedStyle.getPropertyValue('--safe-area-inset-left') || '0'),
+        top: parseInt(
+          computedStyle.getPropertyValue("--safe-area-inset-top") || "0",
+        ),
+        right: parseInt(
+          computedStyle.getPropertyValue("--safe-area-inset-right") || "0",
+        ),
+        bottom: parseInt(
+          computedStyle.getPropertyValue("--safe-area-inset-bottom") || "0",
+        ),
+        left: parseInt(
+          computedStyle.getPropertyValue("--safe-area-inset-left") || "0",
+        ),
       });
     };
 
     updateSafeArea();
-    window.addEventListener('orientationchange', updateSafeArea);
-    window.addEventListener('resize', updateSafeArea);
+    window.addEventListener("orientationchange", updateSafeArea);
+    window.addEventListener("resize", updateSafeArea);
 
     return () => {
-      window.removeEventListener('orientationchange', updateSafeArea);
-      window.removeEventListener('resize', updateSafeArea);
+      window.removeEventListener("orientationchange", updateSafeArea);
+      window.removeEventListener("resize", updateSafeArea);
     };
   }, []);
 
@@ -222,22 +230,24 @@ export const useSafeArea = () => {
  * Hook to handle orientation changes
  */
 export const useOrientation = () => {
-  const [orientation, setOrientation] = useState<'portrait' | 'landscape'>('portrait');
+  const [orientation, setOrientation] = useState<"portrait" | "landscape">(
+    "portrait",
+  );
 
   useEffect(() => {
     const handleChange = () => {
       setOrientation(
-        window.innerHeight > window.innerWidth ? 'portrait' : 'landscape',
+        window.innerHeight > window.innerWidth ? "portrait" : "landscape",
       );
     };
 
     handleChange();
-    window.addEventListener('orientationchange', handleChange);
-    window.addEventListener('resize', handleChange);
+    window.addEventListener("orientationchange", handleChange);
+    window.addEventListener("resize", handleChange);
 
     return () => {
-      window.removeEventListener('orientationchange', handleChange);
-      window.removeEventListener('resize', handleChange);
+      window.removeEventListener("orientationchange", handleChange);
+      window.removeEventListener("resize", handleChange);
     };
   }, []);
 

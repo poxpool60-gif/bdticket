@@ -11,12 +11,16 @@ This guide documents all mobile optimization techniques, best practices, and per
 ### Viewport & Safe Area
 
 ```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+/>
 ```
 
 **Key Implementations:**
+
 - **Safe Area Support**: Uses `env(safe-area-inset-*)` for notched devices
-- **Responsive Breakpoints**: 
+- **Responsive Breakpoints**:
   - Mobile: 0-639px (single column, full width)
   - Tablet: 640px-1023px (2 columns)
   - Desktop: 1024px+ (3+ columns)
@@ -24,13 +28,13 @@ This guide documents all mobile optimization techniques, best practices, and per
 
 ### Mobile Layout Utilities
 
-| Class | Purpose | Mobile Behavior |
-|-------|---------|-----------------|
-| `.mobile-stack` | Flex stack that adapts | Column on mobile, row on desktop |
-| `.mobile-form-grid` | Form field layout | 1 column on mobile, 2-3 on desktop |
-| `.mobile-card-grid` | Card grid layout | 1 column, auto-fit on desktop |
-| `.responsive-grid` | Flexible grid system | Auto-fit columns with min-width 280px |
-| `.responsive-flex` | Flexible layout | Wraps on mobile with full width |
+| Class               | Purpose                | Mobile Behavior                       |
+| ------------------- | ---------------------- | ------------------------------------- |
+| `.mobile-stack`     | Flex stack that adapts | Column on mobile, row on desktop      |
+| `.mobile-form-grid` | Form field layout      | 1 column on mobile, 2-3 on desktop    |
+| `.mobile-card-grid` | Card grid layout       | 1 column, auto-fit on desktop         |
+| `.responsive-grid`  | Flexible grid system   | Auto-fit columns with min-width 280px |
+| `.responsive-flex`  | Flexible layout        | Wraps on mobile with full width       |
 
 ### Touch Target Optimization
 
@@ -38,7 +42,9 @@ This guide documents all mobile optimization techniques, best practices, and per
 
 ```css
 /* Applied globally to interactive elements */
-button, [role="button"], input[type="submit"] {
+button,
+[role="button"],
+input[type="submit"] {
   min-height: 44px;
   min-width: 44px;
   padding: 0.75rem;
@@ -53,7 +59,9 @@ button, [role="button"], input[type="submit"] {
 
 ```css
 /* Prevent zoom on input focus (iOS) */
-input, textarea, select {
+input,
+textarea,
+select {
   font-size: 16px !important;
   border-radius: 8px;
   -webkit-appearance: none;
@@ -62,6 +70,7 @@ input, textarea, select {
 ```
 
 **Key Features:**
+
 - 16px minimum font size (prevents auto-zoom on iOS)
 - Custom dropdown styling (no native browser dropdown)
 - Touch-friendly padding (0.75rem minimum)
@@ -77,6 +86,7 @@ input, textarea, select {
 ```
 
 **Behavior:**
+
 - 1 column on mobile (width < 640px)
 - 2 columns on tablet (640px - 1024px)
 - 3 columns on desktop (1024px+)
@@ -101,15 +111,16 @@ manualChunks: (id) => {
     }
     // ... more vendor chunks
   }
-  
+
   if (id.includes("/pages/")) {
     const pageName = id.split("/pages/")[1].split(".")[0];
     return `page-${pageName.toLowerCase()}`;
   }
-}
+};
 ```
 
 **Benefits:**
+
 - Separate vendor bundles (only load what's needed)
 - Per-page chunks (lazy load pages)
 - Better browser caching (vendor files rarely change)
@@ -135,13 +146,21 @@ const Reports = lazy(() => import('./pages/Reports'));
 ```html
 <style>
   /* Critical path CSS only */
-  html { scroll-behavior: smooth; }
-  body { margin: 0; padding: 0; }
-  #root { width: 100%; }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  #root {
+    width: 100%;
+  }
 </style>
 ```
 
 **Defer Non-Critical CSS:**
+
 - Tailwind utilities loaded asynchronously
 - Animation styles loaded on demand
 - Component styles lazy-loaded with components
@@ -149,6 +168,7 @@ const Reports = lazy(() => import('./pages/Reports'));
 ### Optimize Dependencies
 
 **Included in Vite Optimization:**
+
 ```typescript
 optimizeDeps: {
   include: [
@@ -176,13 +196,13 @@ Available in `client/lib/image-optimization.ts`:
 optimizeImage(imgElement);
 
 // Generate responsive srcset
-const srcset = generateSrcSet('/image.jpg');
+const srcset = generateSrcSet("/image.jpg");
 
 // Get WebP with fallback
-const imageFormats = generatePictureSource('/image.jpg');
+const imageFormats = generatePictureSource("/image.jpg");
 
 // Preload critical images
-preloadImage('/critical-image.jpg');
+preloadImage("/critical-image.jpg");
 
 // Detect image quality based on connection
 const quality = getImageQualityPreset(); // high|medium|low
@@ -191,16 +211,18 @@ const quality = getImageQualityPreset(); // high|medium|low
 ### Image Best Practices
 
 1. **Use WebP with Fallback**
+
    ```html
    <picture>
-     <source srcset="image.webp" type="image/webp">
-     <img src="image.jpg" alt="Description">
+     <source srcset="image.webp" type="image/webp" />
+     <img src="image.jpg" alt="Description" />
    </picture>
    ```
 
 2. **Responsive Images**
+
    ```html
-   <img 
+   <img
      srcset="small.jpg 640w, medium.jpg 1024w, large.jpg 1280w"
      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw"
      src="medium.jpg"
@@ -225,7 +247,7 @@ const quality = getImageQualityPreset(); // high|medium|low
   .animate-float {
     animation-duration: 4s; /* Slower on mobile */
   }
-  
+
   * {
     backface-visibility: hidden; /* Reduce jank */
     perspective: 1000px;
@@ -246,26 +268,26 @@ const quality = getImageQualityPreset(); // high|medium|low
 ### Track Performance Metrics
 
 ```typescript
-import { performanceMonitor } from '@/lib/performance-monitor';
+import { performanceMonitor } from "@/lib/performance-monitor";
 
 // Track component mount time
-performanceMonitor.trackComponentMount('Dashboard');
-const renderTime = performanceMonitor.getComponentRenderTime('Dashboard');
+performanceMonitor.trackComponentMount("Dashboard");
+const renderTime = performanceMonitor.getComponentRenderTime("Dashboard");
 
 // Log all metrics
 performanceMonitor.logMetrics();
 
 // Monitor Core Web Vitals
 observeCoreWebVitals((vitals) => {
-  console.log('LCP:', vitals.lcp);
-  console.log('CLS:', vitals.cls);
+  console.log("LCP:", vitals.lcp);
+  console.log("CLS:", vitals.cls);
 });
 ```
 
 ### Debounce & Throttle
 
 ```typescript
-import { debounce, throttle } from '@/lib/performance-monitor';
+import { debounce, throttle } from "@/lib/performance-monitor";
 
 // Debounce search input (wait 300ms after user stops typing)
 const handleSearch = debounce((term) => {
@@ -286,12 +308,12 @@ const handleScroll = throttle(() => {
 
 **Implemented in `public/sw.js`:**
 
-| Request Type | Strategy | Fallback |
-|--------------|----------|----------|
-| API Requests | Network First | Cache |
-| Images | Cache First | Placeholder |
-| CSS/JS/Fonts | Stale While Revalidate | Network |
-| HTML Pages | Network First | Cache |
+| Request Type | Strategy               | Fallback    |
+| ------------ | ---------------------- | ----------- |
+| API Requests | Network First          | Cache       |
+| Images       | Cache First            | Placeholder |
+| CSS/JS/Fonts | Stale While Revalidate | Network     |
+| HTML Pages   | Network First          | Cache       |
 
 ### Browser Caching Headers
 
@@ -300,6 +322,7 @@ Cache-Control: public, max-age=31536000, immutable
 ```
 
 For:
+
 - Versioned JS/CSS files (build generates hash in filename)
 - Vendor bundles (rarely change)
 - Static images
@@ -309,6 +332,7 @@ Cache-Control: no-cache, must-revalidate
 ```
 
 For:
+
 - HTML pages (always check for updates)
 - API responses (real-time data)
 
@@ -355,7 +379,7 @@ const imageQuality = getQualityValue(quality); // 0.9, 0.7, or 0.5
 // Reduce quality and disable auto-refresh on data saver
 if ((navigator as any).connection?.saveData) {
   disableAutoRefresh = true;
-  imageQuality = 'low';
+  imageQuality = "low";
 }
 ```
 
@@ -393,6 +417,7 @@ if ((navigator as any).connection?.saveData) {
 ## 11. Testing Checklist
 
 ### Mobile Responsiveness
+
 - [ ] Login page responsive (all screen sizes)
 - [ ] Dashboard responsive (card layouts adapt)
 - [ ] Navigation works on mobile (hamburger menu)
@@ -403,6 +428,7 @@ if ((navigator as any).connection?.saveData) {
 - [ ] Modals don't exceed viewport
 
 ### Performance
+
 - [ ] First Contentful Paint < 1.5s
 - [ ] Largest Contentful Paint < 2.5s
 - [ ] Cumulative Layout Shift < 0.1
@@ -412,6 +438,7 @@ if ((navigator as any).connection?.saveData) {
 - [ ] Animations smooth (60fps on mobile)
 
 ### Network
+
 - [ ] Works on 3G networks (test with DevTools throttling)
 - [ ] Images load lazily below fold
 - [ ] API calls use appropriate caching
@@ -421,14 +448,14 @@ if ((navigator as any).connection?.saveData) {
 
 ## 12. Common Issues & Solutions
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| Text zooms on input | Font size < 16px | Set all inputs to `font-size: 16px` |
-| Layout shift on load | Unoptimized images | Use aspect-ratio or explicit dimensions |
-| Slow interactions | Heavy JavaScript | Code split and lazy load |
-| High battery drain | Excessive animations | Reduce animation durations |
-| Poor scrolling | Expensive selectors | Use `will-change` and `transform` |
-| Flashing unstyled content | Missing critical CSS | Inline critical CSS in HTML head |
+| Issue                     | Cause                | Solution                                |
+| ------------------------- | -------------------- | --------------------------------------- |
+| Text zooms on input       | Font size < 16px     | Set all inputs to `font-size: 16px`     |
+| Layout shift on load      | Unoptimized images   | Use aspect-ratio or explicit dimensions |
+| Slow interactions         | Heavy JavaScript     | Code split and lazy load                |
+| High battery drain        | Excessive animations | Reduce animation durations              |
+| Poor scrolling            | Expensive selectors  | Use `will-change` and `transform`       |
+| Flashing unstyled content | Missing critical CSS | Inline critical CSS in HTML head        |
 
 ---
 
@@ -457,6 +484,7 @@ if ((navigator as any).connection?.saveData) {
 ### Monitoring
 
 Check performance regularly:
+
 ```bash
 npm run build  # Generate optimized bundle
 # Then run Lighthouse audit in Chrome DevTools

@@ -1,6 +1,6 @@
 /**
  * Mobile Optimization Utilities - Centralized Export
- * 
+ *
  * This module provides all mobile-related utilities for building
  * responsive, performant applications.
  */
@@ -18,7 +18,7 @@ export {
   getImageQualityPreset,
   getQualityValue,
   type OptimizedImageProps,
-} from '../image-optimization';
+} from "../image-optimization";
 
 // Performance monitoring utilities
 export {
@@ -31,7 +31,7 @@ export {
   observeCoreWebVitals,
   type CoreWebVitals,
   type PerformanceMetrics,
-} from '../performance-monitor';
+} from "../performance-monitor";
 
 // Browser compatibility utilities
 export {
@@ -58,7 +58,7 @@ export {
   requestIdleCallbackPolyfill,
   cancelIdleCallbackPolyfill,
   type BrowserCapabilities,
-} from '../browser-compatibility';
+} from "../browser-compatibility";
 
 // Mobile layout hooks
 export {
@@ -74,11 +74,11 @@ export {
   useMobileDetection,
   BREAKPOINTS,
   type BreakpointKey,
-} from '../../hooks/use-mobile-layout';
+} from "../../hooks/use-mobile-layout";
 
 // Responsive components
-export { MobileResponsiveCard } from '../../components/mobile/MobileResponsiveCard';
-export { MobileButton } from '../../components/mobile/MobileButton';
+export { MobileResponsiveCard } from "../../components/mobile/MobileResponsiveCard";
+export { MobileButton } from "../../components/mobile/MobileButton";
 
 /**
  * Mobile utilities initialization
@@ -86,7 +86,7 @@ export { MobileButton } from '../../components/mobile/MobileButton';
  */
 export const initializeMobileOptimizations = () => {
   // Log browser capabilities in development
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === "development") {
     logBrowserCapabilities();
   }
 
@@ -95,14 +95,14 @@ export const initializeMobileOptimizations = () => {
 
   // Monitor Core Web Vitals
   observeCoreWebVitals((vitals) => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('Core Web Vitals:', vitals);
+    if (process.env.NODE_ENV === "development") {
+      console.log("Core Web Vitals:", vitals);
     }
   });
 
   // Set up long task monitoring
   performanceMonitor.observeLongTasks((duration) => {
-    if (process.env.NODE_ENV === 'development' && duration > 50) {
+    if (process.env.NODE_ENV === "development" && duration > 50) {
       console.warn(`⚠️ Long task detected: ${duration}ms`);
     }
   });

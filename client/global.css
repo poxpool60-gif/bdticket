@@ -992,7 +992,12 @@ layer(fonts);
 
   /* Loading skeleton optimization for mobile */
   .mobile-skeleton {
-    background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--card)) 50%, hsl(var(--muted)) 75%);
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--card)) 50%,
+      hsl(var(--muted)) 75%
+    );
     background-size: 200% 100%;
     animation: loading 1.5s infinite;
   }

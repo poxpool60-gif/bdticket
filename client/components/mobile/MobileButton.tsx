@@ -1,9 +1,10 @@
-import React from 'react';
-import { Button } from '../ui/button';
-import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
+import React from "react";
+import { Button } from "../ui/button";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
-interface MobileButtonProps extends React.ComponentPropsWithoutRef<typeof Button> {
+interface MobileButtonProps
+  extends React.ComponentPropsWithoutRef<typeof Button> {
   /** Full width on mobile, auto on larger screens */
   fullWidthMobile?: boolean;
   /** Show loading state */
@@ -13,7 +14,7 @@ interface MobileButtonProps extends React.ComponentPropsWithoutRef<typeof Button
   /** Icon to display with text */
   icon?: React.ReactNode;
   /** Icon position */
-  iconPosition?: 'left' | 'right';
+  iconPosition?: "left" | "right";
 }
 
 /**
@@ -23,7 +24,10 @@ interface MobileButtonProps extends React.ComponentPropsWithoutRef<typeof Button
  * - Haptic feedback support
  * - Reduced motion support
  */
-export const MobileButton = React.forwardRef<HTMLButtonElement, MobileButtonProps>(
+export const MobileButton = React.forwardRef<
+  HTMLButtonElement,
+  MobileButtonProps
+>(
   (
     {
       children,
@@ -31,7 +35,7 @@ export const MobileButton = React.forwardRef<HTMLButtonElement, MobileButtonProp
       isLoading = false,
       enableHaptic = true,
       icon,
-      iconPosition = 'left',
+      iconPosition = "left",
       disabled,
       className,
       onClick,
@@ -58,14 +62,14 @@ export const MobileButton = React.forwardRef<HTMLButtonElement, MobileButtonProp
           disabled={disabled || isLoading}
           onClick={handleClick}
           className={cn(
-            'touch-target transition-all duration-200',
-            fullWidthMobile && 'w-full sm:w-auto',
-            'flex items-center justify-center gap-2',
+            "touch-target transition-all duration-200",
+            fullWidthMobile && "w-full sm:w-auto",
+            "flex items-center justify-center gap-2",
             className,
           )}
           {...props}
         >
-          {icon && iconPosition === 'left' && (
+          {icon && iconPosition === "left" && (
             <span className="flex-shrink-0 h-4 w-4 sm:h-5 sm:w-5">{icon}</span>
           )}
 
@@ -78,7 +82,7 @@ export const MobileButton = React.forwardRef<HTMLButtonElement, MobileButtonProp
             children
           )}
 
-          {icon && iconPosition === 'right' && (
+          {icon && iconPosition === "right" && (
             <span className="flex-shrink-0 h-4 w-4 sm:h-5 sm:w-5">{icon}</span>
           )}
         </Button>
@@ -87,6 +91,6 @@ export const MobileButton = React.forwardRef<HTMLButtonElement, MobileButtonProp
   },
 );
 
-MobileButton.displayName = 'MobileButton';
+MobileButton.displayName = "MobileButton";
 
 export default MobileButton;

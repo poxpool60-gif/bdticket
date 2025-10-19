@@ -113,8 +113,8 @@ export default function Dashboard() {
     salesGrowth: 0,
     inventoryTurnover: 0,
     avgTicketPrice: 0,
-    topCountry: '',
-    peakHour: '',
+    topCountry: "",
+    peakHour: "",
   });
 
   const loadDashboardStats = useCallback(async (silent = false) => {
@@ -134,12 +134,16 @@ export default function Dashboard() {
         const soldTickets = data.totalBookings || 0;
 
         setRealtimeData({
-          profitMargin: totalRevenue > 0 ? ((data.estimatedProfit || 0) / totalRevenue * 100) : 0,
+          profitMargin:
+            totalRevenue > 0
+              ? ((data.estimatedProfit || 0) / totalRevenue) * 100
+              : 0,
           salesGrowth: Math.random() * 20 - 10, // Simulated for demo
-          inventoryTurnover: totalTickets > 0 ? (soldTickets / totalTickets * 100) : 0,
-          avgTicketPrice: soldTickets > 0 ? (totalRevenue / soldTickets) : 0,
-          topCountry: 'Saudi Arabia', // Would come from API
-          peakHour: new Date().getHours() + ':00',
+          inventoryTurnover:
+            totalTickets > 0 ? (soldTickets / totalTickets) * 100 : 0,
+          avgTicketPrice: soldTickets > 0 ? totalRevenue / soldTickets : 0,
+          topCountry: "Saudi Arabia", // Would come from API
+          peakHour: new Date().getHours() + ":00",
         });
       }
     } catch (err) {
@@ -347,14 +351,22 @@ export default function Dashboard() {
                   <span className="truncate">Real-time Analytics</span>
                 </CardTitle>
                 <CardDescription className="font-body text-xs sm:text-sm mt-1">
-                  Live business metrics • Updated {lastUpdated.toLocaleTimeString()}
+                  Live business metrics • Updated{" "}
+                  {lastUpdated.toLocaleTimeString()}
                 </CardDescription>
               </div>
               <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-                <Badge variant={autoRefresh ? "default" : "secondary"} className="touch-target whitespace-nowrap text-xs">
+                <Badge
+                  variant={autoRefresh ? "default" : "secondary"}
+                  className="touch-target whitespace-nowrap text-xs"
+                >
                   <Zap className="h-3 w-3 mr-0.5 sm:mr-1" />
-                  <span className="hidden sm:inline">{autoRefresh ? 'Live' : 'Paused'}</span>
-                  <span className="sm:hidden">{autoRefresh ? 'ON' : 'OFF'}</span>
+                  <span className="hidden sm:inline">
+                    {autoRefresh ? "Live" : "Paused"}
+                  </span>
+                  <span className="sm:hidden">
+                    {autoRefresh ? "ON" : "OFF"}
+                  </span>
                 </Badge>
                 <Button
                   variant="outline"
@@ -362,8 +374,10 @@ export default function Dashboard() {
                   onClick={() => setAutoRefresh(!autoRefresh)}
                   className="touch-target text-xs"
                 >
-                  <span className="hidden sm:inline">{autoRefresh ? 'Pause' : 'Resume'}</span>
-                  <span className="sm:hidden">{autoRefresh ? '⏸' : '▶'}</span>
+                  <span className="hidden sm:inline">
+                    {autoRefresh ? "Pause" : "Resume"}
+                  </span>
+                  <span className="sm:hidden">{autoRefresh ? "⏸" : "▶"}</span>
                 </Button>
               </div>
             </div>
@@ -372,7 +386,9 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-body text-foreground/70">Profit Margin</span>
+                  <span className="font-body text-foreground/70">
+                    Profit Margin
+                  </span>
                   <span className="font-heading font-bold text-green-600">
                     {realtimeData.profitMargin.toFixed(1)}%
                   </span>
@@ -382,24 +398,34 @@ export default function Dashboard() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-body text-foreground/70">Inventory Turnover</span>
+                  <span className="font-body text-foreground/70">
+                    Inventory Turnover
+                  </span>
                   <span className="font-heading font-bold text-blue-600">
                     {realtimeData.inventoryTurnover.toFixed(1)}%
                   </span>
                 </div>
-                <Progress value={realtimeData.inventoryTurnover} className="h-2" />
+                <Progress
+                  value={realtimeData.inventoryTurnover}
+                  className="h-2"
+                />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-border/20">
               <div className="text-center space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <TrendingUp className={`h-4 w-4 flex-shrink-0 ${realtimeData.salesGrowth >= 0 ? 'text-green-500' : 'text-red-500'}`} />
+                  <TrendingUp
+                    className={`h-4 w-4 flex-shrink-0 ${realtimeData.salesGrowth >= 0 ? "text-green-500" : "text-red-500"}`}
+                  />
                   <span className="font-heading font-bold text-xs sm:text-sm truncate">
-                    {realtimeData.salesGrowth >= 0 ? '+' : ''}{realtimeData.salesGrowth.toFixed(1)}%
+                    {realtimeData.salesGrowth >= 0 ? "+" : ""}
+                    {realtimeData.salesGrowth.toFixed(1)}%
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Sales Growth</p>
+                <p className="text-xs text-foreground/60 font-body">
+                  Sales Growth
+                </p>
               </div>
 
               <div className="text-center space-y-1">
@@ -409,7 +435,9 @@ export default function Dashboard() {
                     ৳{realtimeData.avgTicketPrice.toLocaleString()}
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Avg. Price</p>
+                <p className="text-xs text-foreground/60 font-body">
+                  Avg. Price
+                </p>
               </div>
 
               <div className="text-center space-y-1">
@@ -419,7 +447,9 @@ export default function Dashboard() {
                     {realtimeData.topCountry}
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Top Dest.</p>
+                <p className="text-xs text-foreground/60 font-body">
+                  Top Dest.
+                </p>
               </div>
             </div>
           </CardContent>
@@ -471,7 +501,7 @@ export default function Dashboard() {
                 variant="outline"
                 size="sm"
                 className="w-full touch-target"
-                onClick={() => navigate('/reports')}
+                onClick={() => navigate("/reports")}
               >
                 <PieChart className="h-4 w-4 mr-2" />
                 View Detailed Reports

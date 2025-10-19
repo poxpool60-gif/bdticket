@@ -33,28 +33,28 @@ export interface BrowserCapabilities {
  */
 export const detectBrowserCapabilities = (): BrowserCapabilities => {
   const capabilities: BrowserCapabilities = {
-    serviceWorker: 'serviceWorker' in navigator,
-    localStorage: typeof localStorage !== 'undefined',
+    serviceWorker: "serviceWorker" in navigator,
+    localStorage: typeof localStorage !== "undefined",
     indexedDB: !!window.indexedDB,
-    webWorkers: typeof Worker !== 'undefined',
-    intersectionObserver: 'IntersectionObserver' in window,
-    mutationObserver: 'MutationObserver' in window,
-    resizeObserver: 'ResizeObserver' in window,
-    performanceAPI: 'performance' in window,
+    webWorkers: typeof Worker !== "undefined",
+    intersectionObserver: "IntersectionObserver" in window,
+    mutationObserver: "MutationObserver" in window,
+    resizeObserver: "ResizeObserver" in window,
+    performanceAPI: "performance" in window,
     webGL: supportsWebGL(),
     webP: supportsWebP(),
     lazyLoading: supportsLazyLoading(),
-    requestIdleCallback: 'requestIdleCallback' in window,
+    requestIdleCallback: "requestIdleCallback" in window,
     reduceMotion: supportsReduceMotion(),
     highContrast: supportsHighContrast(),
     darkMode: supportsDarkMode(),
     touch: supportsTouchEvents(),
     vibration: supportsVibration(),
     clipboard: supportsClipboardAPI(),
-    geolocation: 'geolocation' in navigator,
-    notifications: 'Notification' in window,
-    cameraAccess: supportsMediaDevices('videoinput'),
-    microphoneAccess: supportsMediaDevices('audioinput'),
+    geolocation: "geolocation" in navigator,
+    notifications: "Notification" in window,
+    cameraAccess: supportsMediaDevices("videoinput"),
+    microphoneAccess: supportsMediaDevices("audioinput"),
   };
 
   return capabilities;
@@ -65,9 +65,9 @@ export const detectBrowserCapabilities = (): BrowserCapabilities => {
  */
 export const supportsWebGL = (): boolean => {
   try {
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
     return (
-      !!canvas.getContext('webgl') || !!canvas.getContext('experimental-webgl')
+      !!canvas.getContext("webgl") || !!canvas.getContext("experimental-webgl")
     );
   } catch {
     return false;
@@ -79,8 +79,8 @@ export const supportsWebGL = (): boolean => {
  */
 export const supportsWebP = (): boolean => {
   try {
-    const canvas = document.createElement('canvas');
-    return canvas.toDataURL('image/webp').includes('image/webp');
+    const canvas = document.createElement("canvas");
+    return canvas.toDataURL("image/webp").includes("image/webp");
   } catch {
     return false;
   }
@@ -90,28 +90,28 @@ export const supportsWebP = (): boolean => {
  * Check if native lazy loading is supported
  */
 export const supportsLazyLoading = (): boolean => {
-  return 'loading' in HTMLImageElement.prototype;
+  return "loading" in HTMLImageElement.prototype;
 };
 
 /**
  * Check if user prefers reduced motion
  */
 export const supportsReduceMotion = (): boolean => {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 };
 
 /**
  * Check if user prefers high contrast
  */
 export const supportsHighContrast = (): boolean => {
-  return window.matchMedia('(prefers-contrast: more)').matches;
+  return window.matchMedia("(prefers-contrast: more)").matches;
 };
 
 /**
  * Check if user prefers dark mode
  */
 export const supportsDarkMode = (): boolean => {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
 };
 
 /**
@@ -119,8 +119,8 @@ export const supportsDarkMode = (): boolean => {
  */
 export const supportsTouchEvents = (): boolean => {
   return (
-    typeof window !== 'undefined' &&
-    (typeof window.ontouchstart !== 'undefined' ||
+    typeof window !== "undefined" &&
+    (typeof window.ontouchstart !== "undefined" ||
       (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
       (navigator.msMaxTouchPoints && navigator.msMaxTouchPoints > 0))
   );
@@ -143,7 +143,9 @@ export const supportsClipboardAPI = (): boolean => {
 /**
  * Check if specific media device is available
  */
-export const supportsMediaDevices = (type: 'videoinput' | 'audioinput'): boolean => {
+export const supportsMediaDevices = (
+  type: "videoinput" | "audioinput",
+): boolean => {
   if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
     return false;
   }
@@ -179,23 +181,23 @@ export const getUserAgentInfo = () => {
  */
 export const getBrowserVersion = () => {
   const ua = navigator.userAgent;
-  let browserName = 'Unknown';
+  let browserName = "Unknown";
   let versionMatch = null;
 
-  if (ua.indexOf('Chrome') > -1) {
-    browserName = 'Chrome';
+  if (ua.indexOf("Chrome") > -1) {
+    browserName = "Chrome";
     versionMatch = ua.match(/Chrome\/(\d+)/);
-  } else if (ua.indexOf('Safari') > -1) {
-    browserName = 'Safari';
+  } else if (ua.indexOf("Safari") > -1) {
+    browserName = "Safari";
     versionMatch = ua.match(/Version\/(\d+)/);
-  } else if (ua.indexOf('Firefox') > -1) {
-    browserName = 'Firefox';
+  } else if (ua.indexOf("Firefox") > -1) {
+    browserName = "Firefox";
     versionMatch = ua.match(/Firefox\/(\d+)/);
-  } else if (ua.indexOf('Edge') > -1 || ua.indexOf('Edg') > -1) {
-    browserName = 'Edge';
+  } else if (ua.indexOf("Edge") > -1 || ua.indexOf("Edg") > -1) {
+    browserName = "Edge";
     versionMatch = ua.match(/Edg\/(\d+)/);
-  } else if (ua.indexOf('MSIE') > -1) {
-    browserName = 'IE';
+  } else if (ua.indexOf("MSIE") > -1) {
+    browserName = "IE";
     versionMatch = ua.match(/MSIE (\d+)/);
   }
 
@@ -232,7 +234,7 @@ export const requestIdleCallbackPolyfill = (
   callback: () => void,
   timeout?: number,
 ): number => {
-  if ('requestIdleCallback' in window) {
+  if ("requestIdleCallback" in window) {
     return window.requestIdleCallback(callback, { timeout });
   }
 
@@ -244,7 +246,7 @@ export const requestIdleCallbackPolyfill = (
  * Polyfill for cancelIdleCallback (if not supported)
  */
 export const cancelIdleCallbackPolyfill = (id: number): void => {
-  if ('cancelIdleCallback' in window) {
+  if ("cancelIdleCallback" in window) {
     window.cancelIdleCallback(id);
   } else {
     clearTimeout(id);
@@ -255,26 +257,27 @@ export const cancelIdleCallbackPolyfill = (id: number): void => {
  * Get current connection information
  */
 export const getConnectionInfo = () => {
-  const connection = (navigator as any).connection ||
+  const connection =
+    (navigator as any).connection ||
     (navigator as any).mozConnection ||
     (navigator as any).webkitConnection;
 
   if (!connection) {
     return {
-      effectiveType: 'unknown',
+      effectiveType: "unknown",
       downlink: null,
       rtt: null,
       saveData: false,
-      type: 'unknown',
+      type: "unknown",
     };
   }
 
   return {
-    effectiveType: connection.effectiveType || 'unknown',
+    effectiveType: connection.effectiveType || "unknown",
     downlink: connection.downlink || null,
     rtt: connection.rtt || null,
     saveData: connection.saveData || false,
-    type: connection.type || 'unknown',
+    type: connection.type || "unknown",
   };
 };
 
@@ -284,7 +287,7 @@ export const getConnectionInfo = () => {
 export const isStandaloneApp = (): boolean => {
   return (
     (window.navigator as any).standalone === true ||
-    window.matchMedia('(display-mode: standalone)').matches
+    window.matchMedia("(display-mode: standalone)").matches
   );
 };
 
@@ -295,7 +298,8 @@ export const getScreenInfo = () => {
   return {
     width: window.innerWidth,
     height: window.innerHeight,
-    orientation: window.innerWidth > window.innerHeight ? 'landscape' : 'portrait',
+    orientation:
+      window.innerWidth > window.innerHeight ? "landscape" : "portrait",
     pixelRatio: window.devicePixelRatio || 1,
     screenWidth: window.screen.width,
     screenHeight: window.screen.height,
@@ -315,11 +319,11 @@ export const logBrowserCapabilities = (): void => {
   const connection = getConnectionInfo();
   const screen = getScreenInfo();
 
-  console.group('🌐 Browser Capabilities');
-  console.log('Browser:', browser);
-  console.log('Device:', device);
-  console.log('Connection:', connection);
-  console.log('Screen:', screen);
+  console.group("🌐 Browser Capabilities");
+  console.log("Browser:", browser);
+  console.log("Device:", device);
+  console.log("Connection:", connection);
+  console.log("Screen:", screen);
   console.table(capabilities);
   console.groupEnd();
 };
@@ -327,7 +331,9 @@ export const logBrowserCapabilities = (): void => {
 /**
  * Check if specific capability is supported
  */
-export const hasCapability = (capability: keyof BrowserCapabilities): boolean => {
+export const hasCapability = (
+  capability: keyof BrowserCapabilities,
+): boolean => {
   const capabilities = detectBrowserCapabilities();
   return capabilities[capability];
 };
@@ -335,7 +341,7 @@ export const hasCapability = (capability: keyof BrowserCapabilities): boolean =>
 /**
  * Get optimal image format based on browser support
  */
-export const getOptimalImageFormat = (): 'webp' | 'avif' | 'jpeg' | 'png' => {
-  if (supportsWebP()) return 'webp';
-  return 'jpeg';
+export const getOptimalImageFormat = (): "webp" | "avif" | "jpeg" | "png" => {
+  if (supportsWebP()) return "webp";
+  return "jpeg";
 };

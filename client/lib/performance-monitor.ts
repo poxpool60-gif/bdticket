@@ -53,37 +53,38 @@ class PerformanceMonitor {
    * Initialize performance monitoring
    */
   private initializeMetrics(): void {
-    if (typeof window === 'undefined' || !window.performance) {
+    if (typeof window === "undefined" || !window.performance) {
       return;
     }
 
     // Monitor DOM Content Loaded
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener("DOMContentLoaded", () => {
       this.metrics.navigationTiming.domContentLoaded = performance.now();
     });
 
     // Monitor page load complete
-    window.addEventListener('load', () => {
+    window.addEventListener("load", () => {
       this.metrics.navigationTiming.pageLoadComplete = performance.now();
     });
 
     // Monitor First Paint and First Contentful Paint
-    if ('PerformanceObserver' in window) {
+    if ("PerformanceObserver" in window) {
       try {
         const paintObserver = new PerformanceObserver((list) => {
           const entries = list.getEntries();
           entries.forEach((entry) => {
-            if (entry.name === 'first-paint') {
+            if (entry.name === "first-paint") {
               this.metrics.navigationTiming.firstPaint = entry.startTime;
-            } else if (entry.name === 'first-contentful-paint') {
-              this.metrics.navigationTiming.firstContentfulPaint = entry.startTime;
+            } else if (entry.name === "first-contentful-paint") {
+              this.metrics.navigationTiming.firstContentfulPaint =
+                entry.startTime;
             }
           });
         });
-        paintObserver.observe({ entryTypes: ['paint'] });
-        this.observers.set('paint', paintObserver);
+        paintObserver.observe({ entryTypes: ["paint"] });
+        this.observers.set("paint", paintObserver);
       } catch (e) {
-        console.warn('Paint Observer not supported:', e);
+        console.warn("Paint Observer not supported:", e);
       }
     }
   }
@@ -92,21 +93,28 @@ class PerformanceMonitor {
    * Track component mount time
    */
   trackComponentMount(componentName: string): void {
-    this.metrics.timestamps.componentMountTime.set(componentName, performance.now());
+    this.metrics.timestamps.componentMountTime.set(
+      componentName,
+      performance.now(),
+    );
   }
 
   /**
    * Track route navigation time
    */
   trackNavigation(routeName: string): void {
-    this.metrics.timestamps.navigationStartTime.set(routeName, performance.now());
+    this.metrics.timestamps.navigationStartTime.set(
+      routeName,
+      performance.now(),
+    );
   }
 
   /**
    * Get component render time
    */
   getComponentRenderTime(componentName: string): number {
-    const startTime = this.metrics.timestamps.componentMountTime.get(componentName);
+    const startTime =
+      this.metrics.timestamps.componentMountTime.get(componentName);
     return startTime ? performance.now() - startTime : 0;
   }
 
@@ -114,14 +122,15 @@ class PerformanceMonitor {
    * Get navigation time
    */
   getNavigationTime(routeName: string): number {
-    const startTime = this.metrics.timestamps.navigationStartTime.get(routeName);
+    const startTime =
+      this.metrics.timestamps.navigationStartTime.get(routeName);
     return startTime ? performance.now() - startTime : 0;
   }
 
   /**
    * Get memory usage (if available)
    */
-  getMemoryUsage(): PerformanceMetrics['memoryUsage'] | null {
+  getMemoryUsage(): PerformanceMetrics["memoryUsage"] | null {
     if ((performance as any).memory) {
       const memory = (performance as any).memory;
       return {
@@ -137,16 +146,22 @@ class PerformanceMonitor {
    * Log performance metrics to console (dev mode only)
    */
   logMetrics(): void {
-    if (process.env.NODE_ENV !== 'development') return;
+    if (process.env.NODE_ENV !== "development") return;
 
-    console.group('⚡ Performance Metrics');
-    console.log('Navigation Timing:', this.metrics.navigationTiming);
-    console.log('Component Mount Times:', Object.fromEntries(this.metrics.timestamps.componentMountTime));
-    console.log('Navigation Times:', Object.fromEntries(this.metrics.timestamps.navigationStartTime));
+    console.group("⚡ Performance Metrics");
+    console.log("Navigation Timing:", this.metrics.navigationTiming);
+    console.log(
+      "Component Mount Times:",
+      Object.fromEntries(this.metrics.timestamps.componentMountTime),
+    );
+    console.log(
+      "Navigation Times:",
+      Object.fromEntries(this.metrics.timestamps.navigationStartTime),
+    );
 
     const memory = this.getMemoryUsage();
     if (memory) {
-      console.log('Memory Usage:', memory);
+      console.log("Memory Usage:", memory);
     }
     console.groupEnd();
   }
@@ -155,7 +170,7 @@ class PerformanceMonitor {
    * Mark performance event
    */
   mark(name: string): void {
-    if (typeof window !== 'undefined' && window.performance.mark) {
+    if (typeof window !== "undefined" && window.performance.mark) {
       window.performance.mark(name);
     }
   }
@@ -164,11 +179,11 @@ class PerformanceMonitor {
    * Measure performance between two marks
    */
   measure(name: string, startMark: string, endMark: string): void {
-    if (typeof window !== 'undefined' && window.performance.measure) {
+    if (typeof window !== "undefined" && window.performance.measure) {
       try {
         window.performance.measure(name, startMark, endMark);
       } catch (e) {
-        console.warn('Performance measure failed:', e);
+        console.warn("Performance measure failed:", e);
       }
     }
   }
@@ -177,7 +192,7 @@ class PerformanceMonitor {
    * Clear all performance marks and measures
    */
   clearMarks(): void {
-    if (typeof window !== 'undefined' && window.performance) {
+    if (typeof window !== "undefined" && window.performance) {
       window.performance.clearMarks();
       window.performance.clearMeasures();
     }
@@ -187,21 +202,23 @@ class PerformanceMonitor {
    * Get Long Task observer (for identifying long tasks blocking main thread)
    */
   observeLongTasks(callback: (duration: number) => void): void {
-    if ('PerformanceObserver' in window) {
+    if ("PerformanceObserver" in window) {
       try {
         const observer = new PerformanceObserver((list) => {
           const entries = list.getEntries();
           entries.forEach((entry) => {
             callback((entry as any).duration);
-            if (process.env.NODE_ENV === 'development') {
-              console.warn(`⚠️ Long task detected: ${(entry as any).duration}ms`);
+            if (process.env.NODE_ENV === "development") {
+              console.warn(
+                `⚠️ Long task detected: ${(entry as any).duration}ms`,
+              );
             }
           });
         });
-        observer.observe({ entryTypes: ['longtask'] });
-        this.observers.set('longtask', observer);
+        observer.observe({ entryTypes: ["longtask"] });
+        this.observers.set("longtask", observer);
       } catch (e) {
-        console.warn('Long Task Observer not supported:', e);
+        console.warn("Long Task Observer not supported:", e);
       }
     }
   }
@@ -259,8 +276,11 @@ export const throttle = <T extends (...args: any[]) => any>(
 /**
  * Request idle callback with fallback
  */
-export const requestIdleCallback = (callback: () => void, timeout?: number): number => {
-  if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+export const requestIdleCallback = (
+  callback: () => void,
+  timeout?: number,
+): number => {
+  if (typeof window !== "undefined" && "requestIdleCallback" in window) {
     return window.requestIdleCallback(callback, { timeout });
   }
 
@@ -272,7 +292,7 @@ export const requestIdleCallback = (callback: () => void, timeout?: number): num
  * Cancel idle callback with fallback
  */
 export const cancelIdleCallback = (id: number): void => {
-  if (typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+  if (typeof window !== "undefined" && "cancelIdleCallback" in window) {
     window.cancelIdleCallback(id);
   } else {
     clearTimeout(id);
@@ -283,17 +303,19 @@ export const cancelIdleCallback = (id: number): void => {
  * Optimize bundle loading
  */
 export const optimizeBundleLoading = (): void => {
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     // Use async for non-critical scripts
     const scripts = document.querySelectorAll('script[data-async="true"]');
     scripts.forEach((script) => {
-      script.setAttribute('async', 'true');
+      script.setAttribute("async", "true");
     });
 
     // Defer non-critical scripts
-    const deferredScripts = document.querySelectorAll('script[data-defer="true"]');
+    const deferredScripts = document.querySelectorAll(
+      'script[data-defer="true"]',
+    );
     deferredScripts.forEach((script) => {
-      script.setAttribute('defer', 'true');
+      script.setAttribute("defer", "true");
     });
   }
 };
@@ -307,20 +329,22 @@ export interface CoreWebVitals {
   cls?: number; // Cumulative Layout Shift
 }
 
-export const observeCoreWebVitals = (callback: (vitals: CoreWebVitals) => void): void => {
+export const observeCoreWebVitals = (
+  callback: (vitals: CoreWebVitals) => void,
+): void => {
   const vitals: CoreWebVitals = {};
 
   // LCP
-  if ('PerformanceObserver' in window) {
+  if ("PerformanceObserver" in window) {
     try {
       const lcpObserver = new PerformanceObserver((entryList) => {
         const entries = entryList.getEntries();
         const lastEntry = entries[entries.length - 1];
         vitals.lcp = lastEntry.renderTime || lastEntry.loadTime;
       });
-      lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
+      lcpObserver.observe({ entryTypes: ["largest-contentful-paint"] });
     } catch (e) {
-      console.warn('LCP Observer not supported:', e);
+      console.warn("LCP Observer not supported:", e);
     }
 
     // CLS
@@ -332,14 +356,14 @@ export const observeCoreWebVitals = (callback: (vitals: CoreWebVitals) => void):
           }
         }
       });
-      clsObserver.observe({ entryTypes: ['layout-shift'] });
+      clsObserver.observe({ entryTypes: ["layout-shift"] });
     } catch (e) {
-      console.warn('CLS Observer not supported:', e);
+      console.warn("CLS Observer not supported:", e);
     }
   }
 
   // FID (First Input Delay)
-  document.addEventListener('pointerdown', () => {
+  document.addEventListener("pointerdown", () => {
     const now = performance.now();
     // Mark input time
     if (window.performance.mark) {

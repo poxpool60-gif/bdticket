@@ -12,7 +12,7 @@ This guide explains how to use the mobile optimization utilities and components 
 
 ```typescript
 // In App.tsx or main.tsx
-import { mobile } from '@/lib/mobile';
+import { mobile } from "@/lib/mobile";
 
 useEffect(() => {
   mobile.initializeMobileOptimizations();
@@ -61,7 +61,7 @@ function MyComponent() {
 ### Pattern 2: Using Mobile Responsive Components
 
 ```tsx
-import { MobileResponsiveCard, MobileButton } from '@/components/mobile';
+import { MobileResponsiveCard, MobileButton } from "@/components/mobile";
 
 function MyPage() {
   return (
@@ -97,12 +97,14 @@ function ResponsiveList() {
   const columns = isMobile ? 1 : isTablet ? 2 : 3;
 
   return (
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: `repeat(${columns}, 1fr)`,
-      gap: isMobile ? '0.75rem' : '1rem',
-    }}>
-      {items.map(item => (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: `repeat(${columns}, 1fr)`,
+        gap: isMobile ? "0.75rem" : "1rem",
+      }}
+    >
+      {items.map((item) => (
         <Card key={item.id}>{item.name}</Card>
       ))}
     </div>
@@ -117,7 +119,7 @@ function ResponsiveList() {
 ### Lazy Loading Images
 
 ```tsx
-import { optimizeImage } from '@/lib/mobile';
+import { optimizeImage } from "@/lib/mobile";
 
 function ImageGallery() {
   return (
@@ -135,12 +137,12 @@ function ImageGallery() {
 ### Responsive Images with Multiple Sizes
 
 ```tsx
-import { generateSrcSet } from '@/lib/mobile';
+import { generateSrcSet } from "@/lib/mobile";
 
 function ResponsiveImage() {
   return (
     <img
-      srcSet={generateSrcSet('/images/photo.jpg')}
+      srcSet={generateSrcSet("/images/photo.jpg")}
       src="/images/photo.jpg"
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw"
       alt="Responsive image"
@@ -152,10 +154,10 @@ function ResponsiveImage() {
 ### WebP with Fallback
 
 ```tsx
-import { generatePictureSource } from '@/lib/mobile';
+import { generatePictureSource } from "@/lib/mobile";
 
 function ModernImage() {
-  const { webp, fallback } = generatePictureSource('/images/photo.jpg');
+  const { webp, fallback } = generatePictureSource("/images/photo.jpg");
 
   return (
     <picture>
@@ -174,14 +176,14 @@ function ModernImage() {
 ### Track Component Performance
 
 ```tsx
-import { performanceMonitor } from '@/lib/mobile';
+import { performanceMonitor } from "@/lib/mobile";
 
 function DataTable() {
   useEffect(() => {
-    performanceMonitor.trackComponentMount('DataTable');
+    performanceMonitor.trackComponentMount("DataTable");
 
     return () => {
-      const renderTime = performanceMonitor.getComponentRenderTime('DataTable');
+      const renderTime = performanceMonitor.getComponentRenderTime("DataTable");
       console.log(`DataTable rendered in ${renderTime}ms`);
     };
   }, []);
@@ -193,7 +195,7 @@ function DataTable() {
 ### Optimize Frequent Updates
 
 ```tsx
-import { debounce, throttle } from '@/lib/mobile';
+import { debounce, throttle } from "@/lib/mobile";
 
 function SearchInput() {
   // Debounce: wait 300ms after user stops typing
@@ -213,13 +215,13 @@ function SearchInput() {
 ### Monitor Core Web Vitals
 
 ```tsx
-import { observeCoreWebVitals } from '@/lib/mobile';
+import { observeCoreWebVitals } from "@/lib/mobile";
 
 useEffect(() => {
   observeCoreWebVitals((vitals) => {
-    console.log('LCP (Largest Contentful Paint):', vitals.lcp);
-    console.log('CLS (Cumulative Layout Shift):', vitals.cls);
-    console.log('FID (First Input Delay):', vitals.fid);
+    console.log("LCP (Largest Contentful Paint):", vitals.lcp);
+    console.log("CLS (Cumulative Layout Shift):", vitals.cls);
+    console.log("FID (First Input Delay):", vitals.fid);
   });
 }, []);
 ```
@@ -235,23 +237,19 @@ function RegistrationForm() {
   return (
     <form className="space-y-4">
       <div className="mobile-form-grid">
-        <input 
-          type="text" 
+        <input
+          type="text"
           placeholder="First Name"
           className="mobile-input-group"
         />
-        <input 
-          type="text" 
+        <input
+          type="text"
           placeholder="Last Name"
           className="mobile-input-group"
         />
       </div>
 
-      <input 
-        type="email" 
-        placeholder="Email"
-        className="mobile-input-group"
-      />
+      <input type="email" placeholder="Email" className="mobile-input-group" />
 
       <select className="mobile-select-wrapper">
         <option>Select Country</option>
@@ -269,11 +267,7 @@ function RegistrationForm() {
 
 ```tsx
 // Automatically 44px+ with proper spacing
-<input 
-  type="text"
-  className="touch-target"
-  placeholder="Enter text"
-/>
+<input type="text" className="touch-target" placeholder="Enter text" />
 ```
 
 ---
@@ -292,16 +286,18 @@ function RegistrationForm() {
 ### High Contrast Support
 
 ```tsx
-import { usePrefersHighContrast } from '@/hooks/use-mobile-layout';
+import { usePrefersHighContrast } from "@/hooks/use-mobile-layout";
 
 function HighContrastAware() {
   const prefersHighContrast = usePrefersHighContrast();
 
   return (
-    <div style={{
-      border: prefersHighContrast ? '2px solid' : '1px solid',
-      color: prefersHighContrast ? '#000' : '#333',
-    }}>
+    <div
+      style={{
+        border: prefersHighContrast ? "2px solid" : "1px solid",
+        color: prefersHighContrast ? "#000" : "#333",
+      }}
+    >
       Content
     </div>
   );
@@ -311,7 +307,7 @@ function HighContrastAware() {
 ### Reduced Motion Support
 
 ```tsx
-import { usePrefersReducedMotion } from '@/hooks/use-mobile-layout';
+import { usePrefersReducedMotion } from "@/hooks/use-mobile-layout";
 
 function AnimatedComponent() {
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -334,11 +330,11 @@ function AnimatedComponent() {
 ### Check Feature Support
 
 ```tsx
-import { hasCapability, detectBrowserCapabilities } from '@/lib/mobile';
+import { hasCapability, detectBrowserCapabilities } from "@/lib/mobile";
 
 function FeatureGated() {
-  const supportsServiceWorker = hasCapability('serviceWorker');
-  const supportsWebP = hasCapability('webP');
+  const supportsServiceWorker = hasCapability("serviceWorker");
+  const supportsWebP = hasCapability("webP");
 
   return (
     <div>
@@ -352,11 +348,11 @@ function FeatureGated() {
 ### Log Browser Info (for debugging)
 
 ```tsx
-import { logBrowserCapabilities } from '@/lib/mobile';
+import { logBrowserCapabilities } from "@/lib/mobile";
 
 // In development, logs all capabilities to console
 useEffect(() => {
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === "development") {
     logBrowserCapabilities();
   }
 }, []);
@@ -369,17 +365,14 @@ useEffect(() => {
 ### Network-Aware Image Quality
 
 ```tsx
-import { getImageQualityPreset, getQualityValue } from '@/lib/mobile';
+import { getImageQualityPreset, getQualityValue } from "@/lib/mobile";
 
 function SmartImage() {
   const quality = getImageQualityPreset(); // 'high', 'medium', 'low'
   const qualityValue = getQualityValue(quality); // 0.9, 0.7, 0.5
 
   return (
-    <img
-      src={`/images/photo-${quality}.jpg`}
-      alt="Adaptive quality image"
-    />
+    <img src={`/images/photo-${quality}.jpg`} alt="Adaptive quality image" />
   );
 }
 ```
@@ -387,7 +380,10 @@ function SmartImage() {
 ### Connection-Aware Loading
 
 ```tsx
-import { useEffectiveConnection, useSavesData } from '@/hooks/use-mobile-layout';
+import {
+  useEffectiveConnection,
+  useSavesData,
+} from "@/hooks/use-mobile-layout";
 
 function ConnectionAware() {
   const connection = useEffectiveConnection(); // '4g', '3g', '2g'
@@ -395,9 +391,9 @@ function ConnectionAware() {
 
   return (
     <div>
-      {connection === '4g' && <p>Loading HD content</p>}
-      {connection === '3g' && <p>Loading standard quality</p>}
-      {connection === '2g' && <p>Loading minimal content</p>}
+      {connection === "4g" && <p>Loading HD content</p>}
+      {connection === "3g" && <p>Loading standard quality</p>}
+      {connection === "2g" && <p>Loading minimal content</p>}
       {saveData && <p>Data saving mode enabled</p>}
     </div>
   );
@@ -428,7 +424,7 @@ function ConnectionAware() {
 function Navigation() {
   return (
     <nav className="space-y-1 sm:space-y-2">
-      {navItems.map(item => (
+      {navItems.map((item) => (
         <Link
           key={item.path}
           to={item.path}
@@ -525,13 +521,13 @@ const { isMobile } = useMobileLayout();
 
 ## Performance Targets
 
-| Metric | Target | Tool |
-|--------|--------|------|
-| FCP | < 1.8s | Lighthouse |
-| LCP | < 2.5s | Lighthouse |
-| CLS | < 0.1 | Lighthouse |
-| Mobile Score | > 85 | Lighthouse |
-| Bundle | < 200KB | npm build |
+| Metric       | Target  | Tool       |
+| ------------ | ------- | ---------- |
+| FCP          | < 1.8s  | Lighthouse |
+| LCP          | < 2.5s  | Lighthouse |
+| CLS          | < 0.1   | Lighthouse |
+| Mobile Score | > 85    | Lighthouse |
+| Bundle       | < 200KB | npm build  |
 
 ---
 

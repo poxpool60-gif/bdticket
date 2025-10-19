@@ -8,16 +8,16 @@ The application uses a sophisticated warm color palette based on **Earth Tones +
 
 #### Color Palette
 
-| Element | HSL Value | Hex | Purpose | Psychology |
-|---------|-----------|-----|---------|------------|
-| **Primary (Main Brand)** | 40° 45% 35% | `#8B7F3C` (Earthy Brown) | CTA buttons, active states | Trustworthy, Premium, Grounded |
-| **Background** | 45° 100% 96% | `#FFFBF3` (Cream) | Page background | Warm, Welcoming, Clean |
-| **Accent Gold** | N/A | `#D4AF37` | Brand highlights, icons | Luxury, Prestige, Prosperity |
-| **Accent Bronze** | N/A | `#CD7F32` | Secondary highlights | Elegance, Tradition |
-| **Secondary** | 42° 30% 92% | Light Cream | Alternative buttons, backgrounds | Soft, Non-intrusive |
-| **Dark Text** | 30° 15% 15% | `#2A2420` (Nearly Black) | Primary text | High contrast, Readable |
-| **Muted** | 42° 25% 94% | Soft Gray-Cream | Disabled states, placeholders | Neutral, De-emphasized |
-| **Destructive** | 0° 75% 55% | Red | Error/delete actions | Danger, Warning, Attention |
+| Element                  | HSL Value    | Hex                      | Purpose                          | Psychology                     |
+| ------------------------ | ------------ | ------------------------ | -------------------------------- | ------------------------------ |
+| **Primary (Main Brand)** | 40° 45% 35%  | `#8B7F3C` (Earthy Brown) | CTA buttons, active states       | Trustworthy, Premium, Grounded |
+| **Background**           | 45° 100% 96% | `#FFFBF3` (Cream)        | Page background                  | Warm, Welcoming, Clean         |
+| **Accent Gold**          | N/A          | `#D4AF37`                | Brand highlights, icons          | Luxury, Prestige, Prosperity   |
+| **Accent Bronze**        | N/A          | `#CD7F32`                | Secondary highlights             | Elegance, Tradition            |
+| **Secondary**            | 42° 30% 92%  | Light Cream              | Alternative buttons, backgrounds | Soft, Non-intrusive            |
+| **Dark Text**            | 30° 15% 15%  | `#2A2420` (Nearly Black) | Primary text                     | High contrast, Readable        |
+| **Muted**                | 42° 25% 94%  | Soft Gray-Cream          | Disabled states, placeholders    | Neutral, De-emphasized         |
+| **Destructive**          | 0° 75% 55%   | Red                      | Error/delete actions             | Danger, Warning, Attention     |
 
 ### Color Theory Principles Applied
 
@@ -36,11 +36,11 @@ The application uses a sophisticated warm color palette based on **Earth Tones +
 
 ### Font Family Selection
 
-| Element | Font | Weight | Purpose | Usage |
-|---------|------|--------|---------|-------|
-| **Headings** | Oswald | 300-700 | Bold, Modern, Distinctive | H1-H6, Page titles, Section headers |
-| **Body Text** | Montserrat | 300-700 | Geometric, Clean, Readable | Paragraphs, Descriptions, UI labels |
-| **Fallback** | Arial / Helvetica | Sans-serif | System font | When web fonts fail to load |
+| Element       | Font              | Weight     | Purpose                    | Usage                               |
+| ------------- | ----------------- | ---------- | -------------------------- | ----------------------------------- |
+| **Headings**  | Oswald            | 300-700    | Bold, Modern, Distinctive  | H1-H6, Page titles, Section headers |
+| **Body Text** | Montserrat        | 300-700    | Geometric, Clean, Readable | Paragraphs, Descriptions, UI labels |
+| **Fallback**  | Arial / Helvetica | Sans-serif | System font                | When web fonts fail to load         |
 
 ### Typography Hierarchy
 
@@ -68,15 +68,15 @@ Animations enhance user experience with **subtle, smooth, premium feel** while m
 
 ### Animation Catalog
 
-| Animation | Type | Duration | Easing | Purpose | Mobile Optimization |
-|-----------|------|----------|--------|---------|---------------------|
-| **Glow** | Box-shadow loop | 2s | ease-in-out | Icon/badge emphasis | Extended to 4s on mobile |
-| **Float** | Transform Y-axis | 3s | ease-in-out | Floating decorative elements | -6px to -10px depending on device |
-| **Pulse** | Opacity fade | Variable | ease-in-out | Loading states, attention | Reduced on mobile |
-| **FadeIn** | Opacity + Y-transform | 0.3-0.6s | ease-out | Content entry animation | Reduced on mobile |
-| **SlideIn** | Transform X/Y + Scale | 0.4s | cubic-bezier | Modal/drawer entrance | 0.2s on mobile |
-| **LuxuryFade** | Opacity + Scale + Y | 0.6s | cubic-bezier(0.4, 0, 0.2, 1) | Premium content reveal | Disabled on reduced-motion |
-| **VelvetSlide** | Transform X + Opacity | 0.4s | cubic-bezier(0.25, 0.46, 0.45, 0.94) | Sidebar/menu slide | Instant on mobile |
+| Animation       | Type                  | Duration | Easing                               | Purpose                      | Mobile Optimization               |
+| --------------- | --------------------- | -------- | ------------------------------------ | ---------------------------- | --------------------------------- |
+| **Glow**        | Box-shadow loop       | 2s       | ease-in-out                          | Icon/badge emphasis          | Extended to 4s on mobile          |
+| **Float**       | Transform Y-axis      | 3s       | ease-in-out                          | Floating decorative elements | -6px to -10px depending on device |
+| **Pulse**       | Opacity fade          | Variable | ease-in-out                          | Loading states, attention    | Reduced on mobile                 |
+| **FadeIn**      | Opacity + Y-transform | 0.3-0.6s | ease-out                             | Content entry animation      | Reduced on mobile                 |
+| **SlideIn**     | Transform X/Y + Scale | 0.4s     | cubic-bezier                         | Modal/drawer entrance        | 0.2s on mobile                    |
+| **LuxuryFade**  | Opacity + Scale + Y   | 0.6s     | cubic-bezier(0.4, 0, 0.2, 1)         | Premium content reveal       | Disabled on reduced-motion        |
+| **VelvetSlide** | Transform X + Opacity | 0.4s     | cubic-bezier(0.25, 0.46, 0.45, 0.94) | Sidebar/menu slide           | Instant on mobile                 |
 
 ### Easing Functions
 
@@ -99,34 +99,54 @@ Animations enhance user experience with **subtle, smooth, premium feel** while m
 ### Card Component (Luxury Card)
 
 **Style**: Multi-layered shadow, gradient background, subtle border
+
 ```css
 background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(42 40% 96%) 100%);
-box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+box-shadow:
+  0 8px 32px rgba(0, 0, 0, 0.08),
+  0 4px 16px rgba(0, 0, 0, 0.04),
+  inset 0 1px 0 rgba(255, 255, 255, 0.5);
 border: 1px solid hsl(var(--border));
 backdrop-filter: blur(8px);
 ```
+
 **Purpose**: Creates depth and premium feel without being overwhelming
 
 ### Button Component (Velvet Button)
 
 **Style**: Gradient background, shadow, hover lift effect
+
 ```css
-background: linear-gradient(145deg, hsl(var(--primary)) 0%, hsl(35 50% 25%) 100%);
-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+background: linear-gradient(
+  145deg,
+  hsl(var(--primary)) 0%,
+  hsl(35 50% 25%) 100%
+);
+box-shadow:
+  0 4px 16px rgba(0, 0, 0, 0.15),
+  0 2px 8px rgba(0, 0, 0, 0.1),
+  inset 0 1px 0 rgba(255, 255, 255, 0.2);
 transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 ```
+
 **Hover**: `transform: translateY(-2px)` with enhanced shadow
 **Mobile**: Reduced elevation (-1px instead of -2px)
 
 ### Text Styling (Velvet Text)
 
 **Effect**: Gradient text overlay with transparency
+
 ```css
-background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(25 20% 25%) 100%);
+background: linear-gradient(
+  135deg,
+  hsl(var(--foreground)) 0%,
+  hsl(25 20% 25%) 100%
+);
 -webkit-background-clip: text;
 -webkit-text-fill-color: transparent;
 background-clip: text;
 ```
+
 **Purpose**: Adds visual interest to headings without color clutter
 
 ---
@@ -234,6 +254,7 @@ Header: 50 | Mobile Menu: 40 | Modals: 40 | Tooltips: 40 | Default: 0
 ## Design System Evolution
 
 This design system is built for:
+
 - **Premium Travel Agency**: Professional, trustworthy aesthetic
 - **Global Audience**: Warm colors work across cultures
 - **Accessibility**: High contrast, clear hierarchy
