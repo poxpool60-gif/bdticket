@@ -391,11 +391,11 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border/20">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-border/20">
               <div className="text-center space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <TrendingUp className={`h-4 w-4 ${realtimeData.salesGrowth >= 0 ? 'text-green-500' : 'text-red-500'}`} />
-                  <span className="font-heading font-bold text-sm">
+                  <TrendingUp className={`h-4 w-4 flex-shrink-0 ${realtimeData.salesGrowth >= 0 ? 'text-green-500' : 'text-red-500'}`} />
+                  <span className="font-heading font-bold text-xs sm:text-sm truncate">
                     {realtimeData.salesGrowth >= 0 ? '+' : ''}{realtimeData.salesGrowth.toFixed(1)}%
                   </span>
                 </div>
@@ -404,22 +404,22 @@ export default function Dashboard() {
 
               <div className="text-center space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <DollarSign className="h-4 w-4 text-yellow-500" />
-                  <span className="font-heading font-bold text-sm">
+                  <DollarSign className="h-4 w-4 flex-shrink-0 text-yellow-500" />
+                  <span className="font-heading font-bold text-xs sm:text-sm truncate">
                     ৳{realtimeData.avgTicketPrice.toLocaleString()}
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Avg. Ticket Price</p>
+                <p className="text-xs text-foreground/60 font-body">Avg. Price</p>
               </div>
 
               <div className="text-center space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <MapPin className="h-4 w-4 text-purple-500" />
-                  <span className="font-heading font-bold text-sm">
+                  <MapPin className="h-4 w-4 flex-shrink-0 text-purple-500" />
+                  <span className="font-heading font-bold text-xs sm:text-sm truncate">
                     {realtimeData.topCountry}
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Top Destination</p>
+                <p className="text-xs text-foreground/60 font-body">Top Dest.</p>
               </div>
             </div>
           </CardContent>
