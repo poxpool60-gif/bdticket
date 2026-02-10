@@ -161,9 +161,11 @@ export function lazyLoadImage(
 }
 
 // Memory usage monitoring
-export function getMemoryUsage(): MemoryInfo | null {
+export function getMemoryUsage(): { usedJSHeapSize: number; totalJSHeapSize: number; jsHeapSizeLimit: number } | null {
   if (typeof performance !== "undefined" && "memory" in performance) {
-    return (performance as any).memory;
+    return (performance as any).memory as {
+      usedJSHeapSize: number; totalJSHeapSize: number; jsHeapSizeLimit: number
+    };
   }
   return null;
 }

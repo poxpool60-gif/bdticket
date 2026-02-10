@@ -125,8 +125,19 @@ export default defineConfig(({ mode }) => ({
       "@radix-ui/react-tabs",
       "@radix-ui/react-popover",
       "@radix-ui/react-toast",
+      "@radix-ui/react-accordion",
+      "@radix-ui/react-checkbox",
+      "recharts",
+      "sonner",
+      "date-fns",
     ],
-    exclude: ["@react-three/fiber", "@react-three/drei", "three"], // Exclude heavy 3D libs if not used
+    exclude: ["@react-three/fiber", "@react-three/drei", "three"],
+    esbuildOptions: {
+      target: "es2020",
+      supported: {
+        bigint: false,
+      },
+    },
   },
   // CSS optimization
   css: {

@@ -55,9 +55,13 @@ function CountryCard({ country, index }: CountryCardProps) {
       transition={{ delay: index * 0.1, duration: 0.5 }}
       whileHover={{ scale: 1.02, y: -5 }}
       whileTap={{ scale: 0.98 }}
+      className="w-full"
     >
-      <Link to={`/tickets/${country.code.toLowerCase()}`}>
-        <Card className="h-full luxury-card hover:shadow-2xl transition-all duration-300 cursor-pointer group border-0 overflow-hidden relative">
+      <Link
+        to={`/tickets/${country.code.toLowerCase()}`}
+        className="block h-full"
+      >
+        <Card className="h-full luxury-card hover:shadow-2xl transition-all duration-300 cursor-pointer group border-0 overflow-hidden relative touch-target">
           <div className="absolute inset-0 bg-gradient-to-br from-luxury-gold/5 to-luxury-bronze/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
           {/* Availability Status Indicator */}
@@ -70,12 +74,16 @@ function CountryCard({ country, index }: CountryCardProps) {
                   : "bg-red-500"
             }`}
             title={`${availabilityPercentage.toFixed(0)}% available`}
+            aria-label="Availability status"
           ></div>
           <CardHeader className="text-center responsive-padding pb-2 relative z-10">
-            <div className="text-4xl mb-2 group-hover:scale-110 transition-transform">
+            <div
+              className="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform"
+              aria-hidden="true"
+            >
               {country.flag}
             </div>
-            <CardTitle className="font-heading responsive-text velvet-text group-hover:text-primary transition-colors">
+            <CardTitle className="font-heading responsive-text velvet-text group-hover:text-primary transition-colors line-clamp-2">
               {country.name}
             </CardTitle>
             <CardDescription className="font-body text-sm text-foreground/60">

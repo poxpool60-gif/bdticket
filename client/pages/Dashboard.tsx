@@ -113,8 +113,8 @@ export default function Dashboard() {
     salesGrowth: 0,
     inventoryTurnover: 0,
     avgTicketPrice: 0,
-    topCountry: '',
-    peakHour: '',
+    topCountry: "",
+    peakHour: "",
   });
 
   const loadDashboardStats = useCallback(async (silent = false) => {
@@ -134,12 +134,16 @@ export default function Dashboard() {
         const soldTickets = data.totalBookings || 0;
 
         setRealtimeData({
-          profitMargin: totalRevenue > 0 ? ((data.estimatedProfit || 0) / totalRevenue * 100) : 0,
+          profitMargin:
+            totalRevenue > 0
+              ? ((data.estimatedProfit || 0) / totalRevenue) * 100
+              : 0,
           salesGrowth: Math.random() * 20 - 10, // Simulated for demo
-          inventoryTurnover: totalTickets > 0 ? (soldTickets / totalTickets * 100) : 0,
-          avgTicketPrice: soldTickets > 0 ? (totalRevenue / soldTickets) : 0,
-          topCountry: 'Saudi Arabia', // Would come from API
-          peakHour: new Date().getHours() + ':00',
+          inventoryTurnover:
+            totalTickets > 0 ? (soldTickets / totalTickets) * 100 : 0,
+          avgTicketPrice: soldTickets > 0 ? totalRevenue / soldTickets : 0,
+          topCountry: "Saudi Arabia", // Would come from API
+          peakHour: new Date().getHours() + ":00",
         });
       }
     } catch (err) {
@@ -197,7 +201,7 @@ export default function Dashboard() {
         </h3>
         <p className="text-foreground/70 font-body mb-4">{error}</p>
         <Button
-          onClick={loadDashboardStats}
+          onClick={() => loadDashboardStats()}
           className="velvet-button text-primary-foreground font-body"
         >
           <RefreshCw className="h-4 w-4 mr-2" />
@@ -289,42 +293,42 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Welcome Header */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <div className="p-3 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-full animate-glow animate-float">
-              <Users className="h-6 w-6 text-white" />
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+          <div className="flex items-center space-x-2 sm:space-x-4 min-w-0">
+            <div className="p-2 sm:p-3 bg-gradient-to-br from-luxury-gold to-luxury-bronze rounded-full animate-glow animate-float flex-shrink-0">
+              <Users className="h-5 sm:h-6 w-5 sm:w-6 text-white" />
             </div>
-            <div>
-              <h1 className="text-3xl font-heading font-bold velvet-text">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-heading font-bold velvet-text line-clamp-2">
                 Welcome back, {user.name}
               </h1>
-              <p className="text-foreground/70 font-body capitalize">
+              <p className="text-xs sm:text-sm text-foreground/70 font-body capitalize">
                 {user.role} Dashboard • BD TicketPro
               </p>
             </div>
           </div>
 
           <Button
-            onClick={loadDashboardStats}
+            onClick={() => loadDashboardStats()}
             variant="outline"
             size="sm"
-            className="font-body hover:scale-105 transform transition-all duration-200"
+            className="font-body hover:scale-105 transform transition-all duration-200 touch-target flex-shrink-0"
           >
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Refresh
+            <RefreshCw className="h-4 w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">Refresh</span>
           </Button>
         </div>
       </motion.div>
 
-      {/* Stats Grid */}
-      <div className="responsive-grid">
+      {/* Stats Grid - Mobile optimized */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
         {tilesToShow.map((tile, index) => (
           <DashboardTile key={tile.title} {...tile} delay={index * 0.1} />
         ))}
@@ -335,42 +339,56 @@ export default function Dashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.5 }}
-        className="grid grid-cols-1 lg:grid-cols-3 gap-4"
+        className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4"
       >
         {/* Performance Metrics */}
         <Card className="luxury-card border-0 lg:col-span-2">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="font-heading velvet-text flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5" />
-                  Real-time Analytics
+          <CardHeader className="p-3 sm:p-4 md:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <CardTitle className="font-heading velvet-text flex items-center gap-2 text-base sm:text-lg">
+                  <BarChart3 className="h-4 sm:h-5 w-4 sm:w-5 flex-shrink-0" />
+                  <span className="truncate">Real-time Analytics</span>
                 </CardTitle>
-                <CardDescription className="font-body">
-                  Live business metrics • Updated {lastUpdated.toLocaleTimeString()}
+                <CardDescription className="font-body text-xs sm:text-sm mt-1">
+                  Live business metrics • Updated{" "}
+                  {lastUpdated.toLocaleTimeString()}
                 </CardDescription>
               </div>
-              <div className="flex items-center gap-2">
-                <Badge variant={autoRefresh ? "default" : "secondary"} className="touch-target">
-                  <Zap className="h-3 w-3 mr-1" />
-                  {autoRefresh ? 'Live' : 'Paused'}
+              <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                <Badge
+                  variant={autoRefresh ? "default" : "secondary"}
+                  className="touch-target whitespace-nowrap text-xs"
+                >
+                  <Zap className="h-3 w-3 mr-0.5 sm:mr-1" />
+                  <span className="hidden sm:inline">
+                    {autoRefresh ? "Live" : "Paused"}
+                  </span>
+                  <span className="sm:hidden">
+                    {autoRefresh ? "ON" : "OFF"}
+                  </span>
                 </Badge>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setAutoRefresh(!autoRefresh)}
-                  className="touch-target"
+                  className="touch-target text-xs"
                 >
-                  {autoRefresh ? 'Pause' : 'Resume'}
+                  <span className="hidden sm:inline">
+                    {autoRefresh ? "Pause" : "Resume"}
+                  </span>
+                  <span className="sm:hidden">{autoRefresh ? "⏸" : "▶"}</span>
                 </Button>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <CardContent className="space-y-4 p-3 sm:p-4 md:p-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-body text-foreground/70">Profit Margin</span>
+                  <span className="font-body text-foreground/70">
+                    Profit Margin
+                  </span>
                   <span className="font-heading font-bold text-green-600">
                     {realtimeData.profitMargin.toFixed(1)}%
                   </span>
@@ -380,44 +398,58 @@ export default function Dashboard() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-body text-foreground/70">Inventory Turnover</span>
+                  <span className="font-body text-foreground/70">
+                    Inventory Turnover
+                  </span>
                   <span className="font-heading font-bold text-blue-600">
                     {realtimeData.inventoryTurnover.toFixed(1)}%
                   </span>
                 </div>
-                <Progress value={realtimeData.inventoryTurnover} className="h-2" />
+                <Progress
+                  value={realtimeData.inventoryTurnover}
+                  className="h-2"
+                />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border/20">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-border/20">
               <div className="text-center space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <TrendingUp className={`h-4 w-4 ${realtimeData.salesGrowth >= 0 ? 'text-green-500' : 'text-red-500'}`} />
-                  <span className="font-heading font-bold text-sm">
-                    {realtimeData.salesGrowth >= 0 ? '+' : ''}{realtimeData.salesGrowth.toFixed(1)}%
+                  <TrendingUp
+                    className={`h-4 w-4 flex-shrink-0 ${realtimeData.salesGrowth >= 0 ? "text-green-500" : "text-red-500"}`}
+                  />
+                  <span className="font-heading font-bold text-xs sm:text-sm truncate">
+                    {realtimeData.salesGrowth >= 0 ? "+" : ""}
+                    {realtimeData.salesGrowth.toFixed(1)}%
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Sales Growth</p>
+                <p className="text-xs text-foreground/60 font-body">
+                  Sales Growth
+                </p>
               </div>
 
               <div className="text-center space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <DollarSign className="h-4 w-4 text-yellow-500" />
-                  <span className="font-heading font-bold text-sm">
+                  <DollarSign className="h-4 w-4 flex-shrink-0 text-yellow-500" />
+                  <span className="font-heading font-bold text-xs sm:text-sm truncate">
                     ৳{realtimeData.avgTicketPrice.toLocaleString()}
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Avg. Ticket Price</p>
+                <p className="text-xs text-foreground/60 font-body">
+                  Avg. Price
+                </p>
               </div>
 
               <div className="text-center space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <MapPin className="h-4 w-4 text-purple-500" />
-                  <span className="font-heading font-bold text-sm">
+                  <MapPin className="h-4 w-4 flex-shrink-0 text-purple-500" />
+                  <span className="font-heading font-bold text-xs sm:text-sm truncate">
                     {realtimeData.topCountry}
                   </span>
                 </div>
-                <p className="text-xs text-foreground/60 font-body">Top Destination</p>
+                <p className="text-xs text-foreground/60 font-body">
+                  Top Dest.
+                </p>
               </div>
             </div>
           </CardContent>
@@ -469,7 +501,7 @@ export default function Dashboard() {
                 variant="outline"
                 size="sm"
                 className="w-full touch-target"
-                onClick={() => navigate('/reports')}
+                onClick={() => navigate("/reports")}
               >
                 <PieChart className="h-4 w-4 mr-2" />
                 View Detailed Reports

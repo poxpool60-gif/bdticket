@@ -49,7 +49,7 @@ router.post("/login", async (req: Request, res: Response) => {
       user_id: user.id,
       action: "login",
       entity_type: "auth",
-      ip_address: req.ip || req.connection.remoteAddress,
+      ip_address: req.ip || "127.0.0.1",
       user_agent: req.get("User-Agent"),
     });
 

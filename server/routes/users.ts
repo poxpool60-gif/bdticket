@@ -136,7 +136,7 @@ router.post(
           role: userData.role,
           created_by: req.user!.name,
         }),
-        ip_address: req.ip || req.connection.remoteAddress,
+        ip_address: req.ip || "127.0.0.1",
         user_agent: req.get("User-Agent"),
       });
 
@@ -205,7 +205,7 @@ router.put(
             updates,
             updated_by: req.user!.name,
           }),
-          ip_address: req.ip || req.connection.remoteAddress,
+          ip_address: req.ip || "127.0.0.1",
           user_agent: req.get("User-Agent"),
         });
 
@@ -385,7 +385,7 @@ router.delete(
             deleted_username: user.username,
             deleted_by: req.user!.name,
           }),
-          ip_address: req.ip || req.connection.remoteAddress,
+          ip_address: req.ip || "127.0.0.1",
           user_agent: req.get("User-Agent"),
         });
 

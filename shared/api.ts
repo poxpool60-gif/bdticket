@@ -8,7 +8,9 @@ export interface User {
   name: string;
   email?: string;
   phone?: string;
-  createdAt: string;
+  // Support both server and client timestamp styles
+  createdAt?: string;
+  created_at?: string;
 }
 
 export interface LoginRequest {
@@ -33,40 +35,76 @@ export interface Country {
   availableTickets: number;
 }
 
+// Broaden to include server snake_case fields used by UI
 export interface TicketBatch {
   id: string;
-  country: string;
-  airline: string;
-  flightDate: string;
-  flightTime: string;
-  buyingPrice: number;
-  quantity: number;
-  agentName: string;
+  // camelCase
+  country?: string;
+  airline?: string;
+  flightDate?: string;
+  flightTime?: string;
+  buyingPrice?: number;
+  quantity?: number;
+  agentName?: string;
   agentContact?: string;
   agentAddress?: string;
   remarks?: string;
   documentUrl?: string;
-  createdAt: string;
-  createdBy: string;
+  createdAt?: string;
+  createdBy?: string;
+  // snake_case
+  country_code?: string;
+  airline_name?: string;
+  flight_date?: string;
+  flight_time?: string;
+  buying_price?: number;
+  agent_name?: string;
+  agent_contact?: string;
+  agent_address?: string;
+  document_url?: string;
+  created_at?: string;
+  created_by?: string;
 }
 
 export interface Ticket {
   id: string;
-  batchId: string;
+  // camelCase
+  batchId?: string;
   status: TicketStatus;
-  sellingPrice: number;
+  sellingPrice?: number;
   passengerInfo?: PassengerInfo;
   soldBy?: string;
   soldAt?: string;
   lockedUntil?: string;
   bookingId?: string;
+  // snake_case used throughout UI
+  batch_id?: string;
+  selling_price: number;
+  flight_number?: string;
+  aircraft?: string;
+  terminal?: string;
+  arrival_time?: string;
+  duration?: string;
+  available_seats: number;
+  total_seats: number;
+  locked_until?: string;
+  sold_by?: string;
+  sold_at?: string;
+  created_at?: string;
+  updated_at?: string;
+  batch?: TicketBatch;
+  country?: {
+    code: string;
+    name: string;
+    flag: string;
+  };
 }
 
 export interface PassengerInfo {
   name: string;
   passportNo: string;
   phone: string;
-  paxCount: 1; // Always 1 passenger per ticket - business rule enforced
+  paxCount: 1;
   email?: string;
 }
 
@@ -86,6 +124,9 @@ export interface Booking {
   createdBy: string;
   confirmedAt?: string;
   expiresAt: string;
+  // Additional fields used in UI
+  status?: "pending" | "confirmed" | "cancelled" | "expired";
+  ticketInfo?: { flightDate?: string };
 }
 
 // Dashboard and Analytics
@@ -97,7 +138,7 @@ export interface DashboardStats {
   totalBookings: number;
   lockedTickets: number;
   totalInventory: number;
-  estimatedProfit?: number; // Admin only
+  estimatedProfit?: number;
 }
 
 export interface TicketBuyingSummary {
@@ -115,15 +156,17 @@ export interface PingResponse {
 
 export interface CountriesResponse {
   countries: Country[];
+  totals?: { total: number; available: number };
 }
 
 export interface TicketsResponse {
-  tickets: (Ticket & { batch: TicketBatch })[];
+  tickets: any[];
   total: number;
 }
 
 export interface BookingResponse {
   booking: Booking;
+  bookingId?: string;
   success: boolean;
   message: string;
 }
@@ -180,3 +223,6 @@ export interface ProfitReport {
   soldBy: string;
   soldAt: string;
 }
+
+// Simple demo response type for legacy Index page
+export interface DemoResponse { message: string };

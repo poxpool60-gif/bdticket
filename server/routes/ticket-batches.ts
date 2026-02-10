@@ -160,82 +160,110 @@ router.post(
     try {
       const batchData = createBatchSchema.parse(req.body);
 
+      console.log("📦 Creating ticket batch with data:", batchData);
+
       // Create the ticket batch
-      const batch = TicketBatchRepository.create({
-        country_code: batchData.country.toUpperCase(),
-        airline_name: batchData.airline,
-        flight_date: batchData.flightDate,
-        flight_time: batchData.flightTime,
-        buying_price: batchData.buyingPrice,
-        quantity: batchData.quantity,
-        agent_name: batchData.agentName,
-        agent_contact: batchData.agentContact,
-        agent_address: batchData.agentAddress,
-        remarks: batchData.remarks,
-        created_by: req.user!.id,
-      });
+      let batch;
+      try {
+        batch = TicketBatchRepository.create({
+          country_code: batchData.country.toUpperCase(),
+          airline_name: batchData.airline,
+          flight_date: batchData.flightDate,
+          flight_time: batchData.flightTime,
+          buying_price: batchData.buyingPrice,
+          quantity: batchData.quantity,
+          agent_name: batchData.agentName,
+          agent_contact: batchData.agentContact,
+          agent_address: batchData.agentAddress,
+          remarks: batchData.remarks,
+          created_by: req.user!.id,
+        });
+        console.log("✅ Batch created:", batch.id);
+      } catch (batchError) {
+        console.error("❌ Error creating batch in repository:", batchError);
+        throw new Error(
+          `Failed to create ticket batch: ${
+            batchError instanceof Error ? batchError.message : "Unknown error"
+          }`,
+        );
+      }
 
       // Create individual tickets for this batch
       const createdTickets = [];
-      for (let i = 1; i <= batchData.quantity; i++) {
-        // Generate flight number (simplified)
-        const airlineCode =
-          batchData.airline === "Air Arabia"
-            ? "G9"
-            : batchData.airline === "Emirates"
-              ? "EK"
-              : batchData.airline === "Qatar Airways"
-                ? "QR"
-                : batchData.airline === "Saudi Airlines"
-                  ? "SV"
-                  : batchData.airline === "Flydubai"
-                    ? "FZ"
-                    : "XX";
-
-        const flightNumber = `${airlineCode} ${Math.floor(Math.random() * 900) + 100}`;
-        const sellingPrice = calculateOptimalSellingPrice(
-          batchData.buyingPrice,
-          batchData.country.toUpperCase(),
-        );
-
-        const ticket = TicketRepository.create({
-          batch_id: batch.id,
-          flight_number: flightNumber,
-          status: "available",
-          selling_price: sellingPrice,
-          aircraft:
+      try {
+        for (let i = 1; i <= batchData.quantity; i++) {
+          // Generate flight number (simplified)
+          const airlineCode =
             batchData.airline === "Air Arabia"
-              ? "Airbus A320"
+              ? "G9"
               : batchData.airline === "Emirates"
-                ? "Boeing 777"
+                ? "EK"
                 : batchData.airline === "Qatar Airways"
-                  ? "Boeing 787"
-                  : "Airbus A321",
-          terminal: `Terminal ${Math.floor(Math.random() * 3) + 1}`,
-          arrival_time: "18:45", // Default arrival time
-          duration: "4h 15m", // Default duration
-          available_seats: 1,
-          total_seats: 1,
-        });
+                  ? "QR"
+                  : batchData.airline === "Saudi Airlines"
+                    ? "SV"
+                    : batchData.airline === "Flydubai"
+                      ? "FZ"
+                      : "XX";
 
-        createdTickets.push(ticket);
+          const flightNumber = `${airlineCode} ${Math.floor(Math.random() * 900) + 100}`;
+          const sellingPrice = calculateOptimalSellingPrice(
+            batchData.buyingPrice,
+            batchData.country.toUpperCase(),
+          );
+
+          const ticket = TicketRepository.create({
+            batch_id: batch.id,
+            flight_number: flightNumber,
+            status: "available",
+            selling_price: sellingPrice,
+            aircraft:
+              batchData.airline === "Air Arabia"
+                ? "Airbus A320"
+                : batchData.airline === "Emirates"
+                  ? "Boeing 777"
+                  : batchData.airline === "Qatar Airways"
+                    ? "Boeing 787"
+                    : "Airbus A321",
+            terminal: `Terminal ${Math.floor(Math.random() * 3) + 1}`,
+            arrival_time: "18:45",
+            duration: "4h 15m",
+            available_seats: 1,
+            total_seats: 1,
+          });
+
+          createdTickets.push(ticket);
+        }
+        console.log(`✅ Created ${createdTickets.length} tickets`);
+      } catch (ticketError) {
+        console.error("❌ Error creating tickets:", ticketError);
+        throw new Error(
+          `Failed to create tickets: ${
+            ticketError instanceof Error ? ticketError.message : "Unknown error"
+          }`,
+        );
       }
 
       // Log activity
-      ActivityLogRepository.create({
-        user_id: req.user!.id,
-        action: "create_ticket_batch",
-        entity_type: "ticket_batch",
-        entity_id: batch.id,
-        details: JSON.stringify({
-          airline: batchData.airline,
-          country: batchData.country,
-          quantity: batchData.quantity,
-          buying_price: batchData.buyingPrice,
-        }),
-        ip_address: req.ip || req.connection.remoteAddress,
-        user_agent: req.get("User-Agent"),
-      });
+      try {
+        ActivityLogRepository.create({
+          user_id: req.user!.id,
+          action: "create_ticket_batch",
+          entity_type: "ticket_batch",
+          entity_id: batch.id,
+          details: JSON.stringify({
+            airline: batchData.airline,
+            country: batchData.country,
+            quantity: batchData.quantity,
+            buying_price: batchData.buyingPrice,
+          }),
+          ip_address: req.ip || "127.0.0.1",
+          user_agent: req.get("User-Agent") || "Unknown",
+        });
+      } catch (logError) {
+        console.warn("⚠️ Activity logging failed (non-critical):", logError);
+        // Continue anyway, don't fail the request
+      }
 
       res.status(201).json({
         success: true,
@@ -246,7 +274,7 @@ router.post(
         },
       });
     } catch (error) {
-      console.error("Create ticket batch error:", error);
+      console.error("❌ Create ticket batch error:", error);
 
       if (error instanceof z.ZodError) {
         return res.status(400).json({
@@ -256,9 +284,11 @@ router.post(
         });
       }
 
+      const errorMessage =
+        error instanceof Error ? error.message : "Internal server error";
       res.status(500).json({
         success: false,
-        message: "Internal server error",
+        message: errorMessage,
       });
     }
   },

@@ -232,7 +232,7 @@ router.post("/", async (req: Request, res: Response) => {
             ? bookingData.sellingPrice * bookingData.passengerInfo.paxCount
             : bookingData.partialAmount,
       }),
-      ip_address: req.ip || req.connection.remoteAddress,
+      ip_address: req.ip || "127.0.0.1",
       user_agent: req.get("User-Agent"),
     });
 
@@ -446,7 +446,7 @@ router.delete("/:id", async (req: Request, res: Response) => {
       details: JSON.stringify({
         reason: "manual_cancellation",
       }),
-      ip_address: req.ip || req.connection.remoteAddress,
+      ip_address: req.ip || "127.0.0.1",
       user_agent: req.get("User-Agent"),
     });
 
